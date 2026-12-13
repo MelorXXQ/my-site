@@ -1772,3 +1772,154 @@ summary:focus-visible,
   .card:hover .thumb .num,
   .card:hover .thumb .float { transform: none; }
 }
+
+/* ================= 缩略图文字标 / 游戏图标 ================= */
+/* 作品卡：编号换成词，靠右边缘，往边上淡出去 */
+.thumb .num.word {
+  justify-self: end;
+  align-self: end;
+  margin: 0 0 10px 0;
+  max-width: 100%;
+  font-size: clamp(34px, 3.6vw, 52px);
+  letter-spacing: 0.02em;
+  line-height: 1.1;
+  white-space: nowrap;
+  color: transparent;
+  background-image: linear-gradient(96deg,
+    rgba(255, 255, 255, 0.96) 0%,
+    rgba(255, 255, 255, 0.70) 50%,
+    rgba(255, 255, 255, 0.26) 80%,
+    rgba(255, 255, 255, 0.00) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-mask-image: linear-gradient(90deg, #000 52%, rgba(0, 0, 0, 0.06) 94%, rgba(0, 0, 0, 0) 100%);
+  mask-image: linear-gradient(90deg, #000 52%, rgba(0, 0, 0, 0.06) 94%, rgba(0, 0, 0, 0) 100%);
+  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.35));
+  user-select: none;
+}
+
+.card:hover .thumb .num.word { transform: translate(-2px, -4px); }
+
+/* 游戏卡：用图标替掉 01/02 */
+.game-icon {
+  display: grid;
+  place-items: center;
+  position: relative;
+  width: 108px;
+  height: 108px;
+}
+
+.gi { position: relative; display: block; width: 100%; height: 100%; }
+
+/* UNO：一张歪着的白牌 */
+.gi-uno { display: grid; place-items: center; }
+.gi-uno i {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 102px;
+  border-radius: 10px;
+  background: linear-gradient(160deg, #ffffff, #ece2ff);
+  color: #c02b41;
+  font-family: Georgia, "Noto Serif SC", serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: 0.02em;
+  transform: rotate(-9deg);
+  box-shadow:
+    inset 0 0 0 2px rgba(192, 43, 65, 0.16),
+    0 16px 28px -16px rgba(0, 0, 0, 0.8);
+}
+
+/* 德州扑克：筹码 */
+.gi-chip { display: grid; place-items: center; }
+.gi-chip i {
+  position: relative;
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  background: repeating-conic-gradient(#f3ecff 0deg 11deg, #a775db 11deg 22deg);
+  box-shadow:
+    inset 0 0 0 6px #f7f2ff,
+    0 16px 28px -16px rgba(0, 0, 0, 0.75);
+}
+.gi-chip i::after {
+  content: "";
+  position: absolute;
+  inset: 20px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 36% 30%, rgba(255, 255, 255, 0.28), rgba(36, 14, 56, 0.86));
+  border: 2px solid rgba(255, 255, 255, 0.6);
+}
+
+/* 跳棋：三枚棋子 */
+.gi-discs i {
+  position: absolute;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 28%, #ffffff, #dcc7ff 42%, #8f5ecb 100%);
+  box-shadow:
+    0 12px 20px -12px rgba(0, 0, 0, 0.85),
+    inset 0 -5px 9px rgba(52, 18, 90, 0.35);
+}
+.gi-discs i:nth-child(1) { left: 0; top: 34px; }
+.gi-discs i:nth-child(2) { right: 0; top: 34px; }
+.gi-discs i:nth-child(3) {
+  left: 50%;
+  top: 0;
+  margin-left: -27px;
+  background: radial-gradient(circle at 34% 28%, #fffdf6, #ffe4a6 42%, #d9a43c 100%);
+}
+
+/* 国际象棋：直接用游戏里的白骑士 */
+.gi-chess { display: grid; place-items: center; }
+.gi-chess img {
+  width: 104px;
+  height: 104px;
+  object-fit: contain;
+  filter: drop-shadow(0 14px 22px rgba(0, 0, 0, 0.55));
+}
+
+/* 西蒙：四色灯 */
+.gi-simon {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 5px;
+  width: 100px;
+  height: 100px;
+  transform: rotate(-8deg);
+}
+.gi-simon i {
+  border-radius: 12px 4px 4px 4px;
+  opacity: 0.5;
+  box-shadow: inset 0 0 14px rgba(0, 0, 0, 0.4);
+}
+.gi-simon i:nth-child(1) { background: #4ad07a; opacity: 1; box-shadow: 0 0 20px rgba(74, 208, 122, 0.7); border-radius: 26px 4px 4px 4px; }
+.gi-simon i:nth-child(2) { background: #e0574f; }
+.gi-simon i:nth-child(3) { background: #e2b23c; }
+.gi-simon i:nth-child(4) { background: #4b7fd6; }
+
+/* 光点挑战：首页那只眼睛 */
+.gi-eye { display: grid; place-items: center; }
+.gi-eye img {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  object-position: 74% 46%;
+  border-radius: 50%;
+  border: 2px solid rgba(236, 190, 82, 0.8);
+  box-shadow:
+    0 0 24px rgba(236, 190, 82, 0.35),
+    0 16px 28px -16px rgba(0, 0, 0, 0.85);
+}
+
+@media (max-width: 720px) {
+  .thumb .num.word { font-size: clamp(30px, 9vw, 46px); margin-bottom: 8px; }
+  .game-icon { width: 92px; height: 92px; }
+  .gi-simon { width: 86px; height: 86px; }
+  .gi-chess img, .gi-eye img { width: 90px; height: 90px; }
+  .gi-chip i { width: 80px; height: 80px; }
+}
