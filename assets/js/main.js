@@ -309,20 +309,41 @@
 (function () {
   "use strict";
 
-  var btn = document.querySelector(".trap-btn");
-  if (!btn) return;
+  var open = document.getElementById("trap-open");
+  var modal = document.getElementById("trap-modal");
+  var close = document.getElementById("trap-close");
+  var audio = document.getElementById("trap-audio");
+  if (!open || !modal) return;
 
-  btn.addEventListener("click", function () {
-    var t = document.querySelector(".toast");
-    if (!t) {
-      t = document.createElement("div");
-      t.className = "toast";
-      t.setAttribute("role", "status");
-      document.body.appendChild(t);
+  function show() {
+    modal.hidden = false;
+    document.body.style.overflow = "hidden";
+    if (audio) {
+      try {
+        audio.currentTime = 0;
+        var p = audio.play();
+        if (p && p.catch) p.catch(function () {});
+      } catch (e) {}
     }
-    t.textContent = "你点了。祝你好运。";
-    t.classList.add("show");
-    window.clearTimeout(t._timer);
-    t._timer = window.setTimeout(function () { t.classList.remove("show"); }, 2600);
+  }
+
+  function hide() {
+    modal.hidden = true;
+    document.body.style.overflow = "";
+    if (audio) {
+      try {
+        audio.pause();
+        audio.currentTime = 0;
+      } catch (e) {}
+    }
+  }
+
+  open.addEventListener("click", show);
+
+  if (close) close.addEventListener("click", hide);
+
+  /* 点遮罩不关，Esc 也不关——只有右上角那个看不见的点能关 */
+  modal.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") e.preventDefault();
   });
 })();
