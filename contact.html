@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>联系 · XXQ</title>
+<meta name="description" content="联系 XXQ：邮箱、社交账号与常见问题。">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="mark">X</span><span>XXQ</span></a>
+    <nav class="menu" aria-label="主导航">
+      <a href="index.html">首页</a>
+      <a href="works.html">作品</a>
+      <a href="about.html">关于</a>
+      <a href="contact.html" class="active" aria-current="page">联系</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="section" style="border-top:none; padding-top:64px">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <span class="eyebrow">Get in touch</span>
+          <h2>说点什么吧</h2>
+        </div>
+        <p class="sub">邮件最快，一般两天内回；也可以在 GitHub 上找到我。</p>
+      </div>
+
+      <div class="contact-grid">
+
+        <div class="reveal">
+          <form class="form" id="contact-form" novalidate>
+            <div class="field">
+              <label for="name">你的称呼</label>
+              <input id="name" name="name" type="text" placeholder="怎么称呼你" data-valid="text" autocomplete="name">
+              <span class="err">填个称呼吧，不然不知道回给谁。</span>
+            </div>
+
+            <div class="field">
+              <label for="email">邮箱</label>
+              <input id="email" name="email" type="email" placeholder="you@example.com" data-valid="email" autocomplete="email">
+              <span class="err">邮箱格式看起来不太对。</span>
+            </div>
+
+            <div class="field">
+              <label for="message">想聊的内容</label>
+              <textarea id="message" name="message" rows="5" placeholder="项目、合作、技术问题，或者随便聊聊……" data-valid="min10"></textarea>
+              <span class="err">至少写 10 个字，方便我理解你的意思。</span>
+            </div>
+
+            <div>
+              <button class="btn btn-primary" type="submit">发送消息 <span aria-hidden="true">→</span></button>
+            </div>
+
+            <p class="form-note">这是静态演示页：表单只做前端校验，内容不会真的发出去。接后端时把 <code>main.js</code> 里的提交逻辑换成你的接口即可。</p>
+          </form>
+        </div>
+
+        <div class="reveal">
+          <div class="info-list">
+            <div class="info">
+              <div>
+                <small>邮箱</small>
+                <b>hello@example.com</b>
+              </div>
+              <button class="copy" type="button" data-copy="hello@example.com">复制</button>
+            </div>
+            <div class="info">
+              <div>
+                <small>GitHub</small>
+                <b>github.com/yourname</b>
+              </div>
+              <button class="copy" type="button" data-copy="https://github.com/yourname">复制</button>
+            </div>
+            <div class="info">
+              <div>
+                <small>所在城市</small>
+                <b>广西 · 南宁</b>
+              </div>
+              <span class="chip">UTC+8</span>
+            </div>
+            <div class="info">
+              <div>
+                <small>可接受</small>
+                <b>前端页面 / 小工具 / 技术咨询</b>
+              </div>
+            </div>
+          </div>
+
+          <div class="note">
+            如果是要谈项目，顺手带上：想做什么、给谁用、大概什么时候要。有这些我能直接回「能做 / 做不了」，省掉来回几轮。
+          </div>
+
+          <div class="faq">
+            <details>
+              <summary>接外包吗？</summary>
+              <p>小型的页面、工具类需求可以聊，周期太长或需要团队协作的项目我一般会推荐更合适的人。</p>
+            </details>
+            <details>
+              <summary>可以帮忙看代码 / 排错吗？</summary>
+              <p>可以，把报错、复现步骤和环境发过来就行，能解决的我直接说思路。</p>
+            </details>
+            <details>
+              <summary>多久回一次消息？</summary>
+              <p>训练日和上课日会晚一点，一般两天内必回；超过三天没收到，可能是我漏看了，再发一次。</p>
+            </details>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <p>© <span id="year">2026</span> XXQ · 本站为静态模板，邮箱与链接请替换成自己的</p>
+    <p><a href="index.html">首页</a> · <a href="works.html">作品</a> · <a href="about.html">关于</a></p>
+  </div>
+</footer>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>
