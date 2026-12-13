@@ -1364,10 +1364,10 @@ footer { border-top: 1px solid rgba(255, 255, 255, 0.08); }
   opacity: 0;
   background:
     radial-gradient(circle at 50% 50%,
-      rgba(236, 216, 255, 0.30) 0%,
-      rgba(194, 150, 246, 0.19) 26%,
-      rgba(136, 88, 214, 0.095) 48%,
-      rgba(96, 56, 168, 0.032) 64%,
+      rgba(236, 216, 255, 0.19) 0%,
+      rgba(194, 150, 246, 0.12) 26%,
+      rgba(136, 88, 214, 0.06) 48%,
+      rgba(96, 56, 168, 0.02) 64%,
       transparent 74%);
   mix-blend-mode: screen;
   transition: opacity 0.5s ease;
@@ -1590,7 +1590,13 @@ footer { border-top: 1px solid rgba(255, 255, 255, 0.08); }
 }
 /* ================= 交互反馈统一层 ================= */
 /* 所有可点的东西，用同一条缓动曲线，动作才像同一双手做的 */
-:root { --pop: cubic-bezier(0.22, 0.9, 0.26, 1); }
+:root {
+  --pop: cubic-bezier(0.22, 0.9, 0.26, 1);
+  /* 悬停边框就用指针光效那支淡紫，全站统一 */
+  --hover-rim: rgba(236, 216, 255, 0.46);
+  --hover-rim-soft: rgba(236, 216, 255, 0.24);
+  --hover-halo: rgba(160, 120, 226, 0.30);
+}
 
 .menu a,
 .brand,
@@ -1633,23 +1639,31 @@ summary:focus-visible,
 @media (hover: hover) and (pointer: fine) {
   /* 导航 */
   .menu a:hover {
-    transform: translateY(-1px);
-    box-shadow: inset 0 0 0 1px rgba(214, 180, 255, 0.26), 0 12px 24px -20px rgba(160, 110, 230, 0.95);
+    transform: translateY(-2px);
+    border-color: var(--hover-rim-soft);
+    box-shadow:
+      inset 0 0 0 1px var(--hover-rim-soft),
+      0 16px 30px -22px rgba(160, 110, 230, 0.95);
   }
 
-  .brand:hover { transform: translateY(-1px); }
+  .brand:hover { transform: translateY(-2px); }
 
   /* 按钮 */
-  .btn:hover { transform: translateY(-2px); }
-  .btn:active { transform: translateY(1px) scale(0.985); }
-  .btn-ghost:hover { border-color: rgba(214, 180, 255, 0.36); }
+  .btn:hover { transform: translateY(-4px); }
+  .btn:active { transform: translateY(1px) scale(0.97); }
+  .btn-ghost:hover {
+    border-color: var(--hover-rim);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 18px 34px -24px var(--hover-halo);
+  }
 
   /* 筛选胶囊 */
   .filters button:hover {
-    transform: translateY(-2px);
+    transform: translateY(-4px);
     color: var(--ink);
-    border-color: rgba(214, 180, 255, 0.38);
-    box-shadow: 0 12px 24px -20px rgba(160, 110, 230, 0.95);
+    border-color: var(--hover-rim);
+    box-shadow:
+      inset 0 0 0 1px var(--hover-rim-soft),
+      0 16px 30px -22px rgba(160, 110, 230, 0.95);
   }
 
   /* 折叠块 */
@@ -1657,7 +1671,7 @@ summary:focus-visible,
   .faq summary:hover { color: var(--accent-2); }
 
   details.more summary:hover::after,
-  .faq summary:hover::after { transform: rotate(90deg) scale(1.15); }
+  .faq summary:hover::after { transform: rotate(90deg) scale(1.25); }
 
   .faq summary::after { transition: transform 0.25s var(--pop); }
 
@@ -1673,42 +1687,54 @@ summary:focus-visible,
   .info a:hover,
   .foot-inner a:hover { background-size: 100% 1px; }
 
-  /* 卡片：整体抬一下，缩略图跟着放大一点 */
+  /* 卡片：抬得更明显，边框统一用指针光效那支淡紫 */
   .card:hover,
+  .game-card:hover,
   .point:hover,
   .info:hover,
   .faq details:hover {
-    transform: translateY(-4px);
-    border-color: rgba(214, 180, 255, 0.34);
+    border-color: var(--hover-rim);
     box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.28),
-      0 34px 60px -40px rgba(0, 0, 0, 0.95);
+      inset 0 0 0 1px var(--hover-rim-soft),
+      0 0 44px -10px var(--hover-halo),
+      0 44px 74px -44px rgba(0, 0, 0, 0.98);
   }
 
-  .card:hover .thumb { transform: scale(1.03); }
-  .card:hover .thumb .num { transform: translateY(-4px) scale(1.04); }
-  .card:hover .thumb .float { transform: translate(-3px, -3px); }
+  .card:hover { transform: translateY(-8px); }
+  .card:hover .thumb { transform: scale(1.06); }
+  .card:hover .thumb .num { transform: translateY(-6px) scale(1.06); }
+  .card:hover .thumb .float { transform: translate(-5px, -5px); }
+
+  .point:hover,
+  .info:hover,
+  .faq details:hover { transform: translateY(-5px); }
 
   /* 游戏卡 */
-  .game-card:hover { transform: translateY(-5px); }
-  .game-card:hover .game-thumb { transform: scale(1.04); }
+  .game-card:hover { transform: translateY(-9px); }
+  .game-card:hover .game-thumb { transform: scale(1.07); }
 
   /* 复制按钮 */
-  .copy:hover { transform: translateY(-1px); }
+  .copy:hover {
+    transform: translateY(-2px);
+    border-color: var(--hover-rim);
+    box-shadow: 0 12px 24px -18px var(--hover-halo);
+  }
 
   /* 弹窗里的两个按钮 */
   .trap-go:hover {
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42), 0 16px 30px -18px rgba(220, 50, 90, 0.95);
+    transform: translateY(-3px);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42), 0 20px 34px -18px rgba(220, 50, 90, 0.95);
   }
 
   .trap-exit:hover {
-    box-shadow: inset 0 0 18px rgba(255, 60, 60, 0.3), 0 0 22px -6px rgba(255, 70, 70, 0.55);
+    transform: translateY(-3px);
+    box-shadow: inset 0 0 18px rgba(255, 60, 60, 0.3), 0 0 26px -6px rgba(255, 70, 70, 0.55);
   }
 
   /* 那个隐形点必须继续保持安安静静 */
   .trap-ghost:hover,
   .trap-ghost:active,
-  .trap-ghost:focus { transform: none !important; box-shadow: none !important; outline: none; }
+  .trap-ghost:focus { transform: none !important; box-shadow: none !important; outline: none; border-color: transparent !important; }
 }
 
 @media (prefers-reduced-motion: reduce) {
