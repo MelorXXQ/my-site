@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%233b2160'/%3E%3Ccircle cx='32' cy='32' r='12' fill='none' stroke='%23e7b53f' stroke-width='5'/%3E%3Ccircle cx='32' cy='32' r='3.5' fill='%23e7b53f'/%3E%3C/svg%3E">
+<title>邪王真眼 · 光点挑战</title>
+<style>
+  :root{
+    --bg:#f8f4fb; --ink:#1b1330; --muted:#6b5f82; --line:#e6dcf0;
+    --purple:#6d3fa2; --deep:#3b2160; --gold:#e7b53f;
+    font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; min-height:100vh; background:var(--bg); color:var(--ink);
+    display:flex; flex-direction:column; align-items:center;
+    padding:22px 16px 40px;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .top{width:100%; max-width:760px; display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:18px;}
+  .back{font-size:13.5px; color:var(--muted); text-decoration:none; padding:7px 12px; border:1px solid var(--line); border-radius:999px; background:#fff;}
+  .back:hover{color:var(--purple); border-color:#cfbde3;}
+  h1{font-size:17px; margin:0; font-weight:600; letter-spacing:.02em;}
+  .hud{width:100%; max-width:760px; display:flex; align-items:baseline; gap:26px; margin-bottom:12px;}
+  .hud b{font-size:26px; font-family:Georgia,serif; font-variant-numeric:tabular-nums;}
+  .hud span{display:block; font-size:12px; color:var(--muted); margin-top:2px;}
+  .hud .rush b{color:var(--purple);}
+
+  .stage{
+    position:relative; width:100%; max-width:760px; height:min(62vh,520px);
+    border-radius:22px; overflow:hidden; touch-action:manipulation;
+    background:
+      radial-gradient(58% 58% at 72% 22%, rgba(166,116,207,.42), transparent 66%),
+      radial-gradient(46% 46% at 18% 78%, rgba(231,181,63,.20), transparent 64%),
+      linear-gradient(150deg,#2a1546,#130b22 70%);
+    box-shadow:0 22px 54px rgba(43,25,72,.24), inset 0 0 0 1px rgba(231,181,63,.16);
+    cursor:crosshair;
+  }
+  .stage::after{
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background-image:radial-gradient(rgba(255,255,255,.13) 1px, transparent 1px);
+    background-size:26px 26px; opacity:.35;
+  }
+  .orb{
+    position:absolute; width:52px; height:52px; margin:-26px 0 0 -26px;
+    border-radius:50%; border:0; padding:0; cursor:pointer;
+    background:radial-gradient(circle at 34% 30%, #fff3cf, var(--gold) 58%, #b8862a 100%);
+    box-shadow:0 0 0 6px rgba(231,181,63,.14), 0 0 26px rgba(231,181,63,.55);
+    animation:pop .22s ease-out, glow 1.6s ease-in-out infinite .22s;
+  }
+  .orb::before{
+    content:""; position:absolute; inset:16px; border-radius:50%;
+    background:radial-gradient(circle, rgba(59,33,96,.55), transparent 70%);
+  }
+  @keyframes pop{from{transform:scale(.4); opacity:0;} to{transform:scale(1); opacity:1;}}
+  @keyframes glow{50%{box-shadow:0 0 0 10px rgba(231,181,63,.08), 0 0 38px rgba(231,181,63,.75);}}
+  .hit{
+    position:absolute; font-size:15px; font-weight:700; color:#ffe9a8;
+    pointer-events:none; animation:rise .55s ease-out forwards;
+  }
+  @keyframes rise{to{transform:translateY(-34px); opacity:0;}}
+
+  .panel{
+    position:absolute; inset:0; display:grid; place-items:center; text-align:center;
+    background:rgba(16,8,30,.72); backdrop-filter:blur(3px); color:#f7f2ff; padding:24px;
+  }
+  .panel[hidden]{display:none;}
+  .panel h2{font-size:clamp(20px,3vw,26px); margin:0 0 10px; letter-spacing:.02em;}
+  .panel p{margin:0 auto 20px; max-width:34ch; font-size:13.5px; line-height:1.8; color:#d6c9ea;}
+  .panel .score{font-size:44px; font-family:Georgia,serif; color:var(--gold); line-height:1; margin-bottom:8px;}
+  .panel .rank{font-size:13px; color:#d6c9ea; margin-bottom:18px;}
+  button.play{
+    appearance:none; border:0; cursor:pointer;
+    padding:13px 30px; border-radius:999px; font-size:15px; font-weight:600;
+    color:#2a1546; background:linear-gradient(135deg,#ffe6a3,var(--gold));
+    box-shadow:0 12px 26px rgba(231,181,63,.28);
+    font-family:inherit;
+  }
+  button.play:hover{transform:translateY(-1px);}
+  .tip{margin-top:16px; font-size:12.5px; color:var(--muted); text-align:center; line-height:1.8;}
+  @media (max-width:420px){
+    .orb{width:46px; height:46px; margin:-23px 0 0 -23px;}
+    .stage{height:min(58vh,440px);}
+  }
+</style>
+</head>
+<body>
+
+<div class="top">
+  <a class="back" href="../games.html">← 返回游戏柜</a>
+  <h1>邪王真眼 · 光点挑战</h1>
+</div>
+
+<div class="hud">
+  <div><b id="score">0</b><span>命中</span></div>
+  <div class="rush"><b id="time">20</b><span>剩余秒</span></div>
+  <div><b id="best">0</b><span>最好成绩</span></div>
+</div>
+
+<div class="stage" id="stage">
+  <div class="panel" id="start">
+    <div>
+      <h2>不可视境界线，看你能抓几条</h2>
+      <p>20 秒内点掉冒出来的金色光点。点空不扣分，但会浪费手上的时间。</p>
+      <button class="play" type="button" id="btn-start">开始</button>
+    </div>
+  </div>
+
+  <div class="panel" id="over" hidden>
+    <div>
+      <div class="score" id="final">0</div>
+      <div class="rank" id="rank">—</div>
+      <button class="play" type="button" id="btn-again">再来一次</button>
+    </div>
+  </div>
+</div>
+
+<p class="tip">鼠标点 / 手机轻点都可以。分数会存在浏览器本地，换设备不通用。</p>
+
+<script>
+(function () {
+  "use strict";
+
+  var stage = document.getElementById("stage");
+  var scoreEl = document.getElementById("score");
+  var timeEl = document.getElementById("time");
+  var bestEl = document.getElementById("best");
+  var startPanel = document.getElementById("start");
+  var overPanel = document.getElementById("over");
+  var finalEl = document.getElementById("final");
+  var rankEl = document.getElementById("rank");
+
+  var DURATION = 20;
+  var MAX_ORBS = 3;
+  var score = 0, left = DURATION, running = false;
+  var tickTimer = null, orbs = [];
+
+  function best() {
+    var v = 0;
+    try { v = parseInt(localStorage.getItem("rikka-eye-best") || "0", 10) || 0; } catch (e) { v = 0; }
+    return v;
+  }
+  bestEl.textContent = best();
+
+  function spawn() {
+    if (!running || orbs.length >= MAX_ORBS) return;
+    var w = stage.clientWidth, h = stage.clientHeight;
+    var pad = 40;
+    var orb = document.createElement("button");
+    orb.type = "button";
+    orb.className = "orb";
+    orb.setAttribute("aria-label", "光点");
+    orb.style.left = (pad + Math.random() * (w - pad * 2)) + "px";
+    orb.style.top = (pad + Math.random() * (h - pad * 2)) + "px";
+
+    orb.addEventListener("pointerdown", function (ev) {
+      ev.preventDefault();
+      if (!running) return;
+      score += 1;
+      scoreEl.textContent = score;
+      burst(orb);
+      orb.remove();
+      orbs = orbs.filter(function (o) { return o !== orb; });
+      spawn();
+    });
+
+    stage.appendChild(orb);
+    orbs.push(orb);
+  }
+
+  function burst(orb) {
+    var fx = document.createElement("span");
+    fx.className = "hit";
+    fx.textContent = "+1";
+    fx.style.left = orb.style.left;
+    fx.style.top = orb.style.top;
+    stage.appendChild(fx);
+    setTimeout(function () { fx.remove(); }, 560);
+  }
+
+  function clearOrbs() {
+    orbs.forEach(function (o) { o.remove(); });
+    orbs = [];
+  }
+
+  function start() {
+    clearOrbs();
+    score = 0;
+    left = DURATION;
+    running = true;
+    scoreEl.textContent = "0";
+    timeEl.textContent = String(left);
+    startPanel.hidden = true;
+    overPanel.hidden = true;
+
+    spawn(); spawn();
+
+    var spawnTimer = setInterval(spawn, 700);
+    tickTimer = setInterval(function () {
+      left -= 1;
+      timeEl.textContent = String(Math.max(left, 0));
+      if (left <= 0) stop(spawnTimer);
+    }, 1000);
+  }
+
+  function stop(spawnTimer) {
+    running = false;
+    clearInterval(tickTimer);
+    clearInterval(spawnTimer);
+    clearOrbs();
+
+    finalEl.textContent = score;
+    var b = best();
+    if (score > b) {
+      b = score;
+      try { localStorage.setItem("rikka-eye-best", String(b)); } catch (e) {}
+      bestEl.textContent = b;
+      rankEl.textContent = "新纪录。" + rank(score, true);
+    } else {
+      rankEl.textContent = rank(score, false) + "（最好 " + b + "）";
+    }
+    overPanel.hidden = false;
+  }
+
+  function rank(n, isNew) {
+    var base;
+    if (n >= 28) base = "真·邪王真眼使，手比眼快。";
+    else if (n >= 20) base = "很稳，边界线都被你踩平了。";
+    else if (n >= 12) base = "中二病入门级，还行。";
+    else base = "先别急，光点比你想的小。";
+    return base;
+  }
+
+  document.getElementById("btn-start").addEventListener("click", start);
+  document.getElementById("btn-again").addEventListener("click", start);
+
+  /* 手机横竖屏切换时清理越界光点 */
+  window.addEventListener("resize", function () {
+    if (!running) return;
+    clearOrbs();
+    spawn(); spawn(); spawn();
+  });
+})();
+</script>
+</body>
+</html>
