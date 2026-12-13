@@ -5,6 +5,36 @@
 */
 window.GAMES = [
   {
+    title: "UNO · 三套玩法",
+    desc: "经典 108 张、绝不留情、FLIP 双面牌，你 + 3 个 AI 随时开一局。",
+    file: "games/uno.html",
+    tag: "牌桌"
+  },
+  {
+    title: "德州扑克 · 四张牌桌",
+    desc: "现金桌、锦标赛、PLO、波陶，AI 会算胜率，手机竖屏能打。",
+    file: "games/poker.html",
+    tag: "牌桌"
+  },
+  {
+    title: "跳棋 & 翻转棋",
+    desc: "六角星的中国跳棋，外加一局 8×8 黑白棋，对手都是电脑。",
+    file: "games/board.html",
+    tag: "棋类"
+  },
+  {
+    title: "国际象棋 · 对弈",
+    desc: "完整规则，带实时胜率、ELO 段位和残局挑战。",
+    file: "games/chess.html",
+    tag: "棋类"
+  },
+  {
+    title: "西蒙记忆",
+    desc: "看灯闪的次序，照着点回去，每一轮多一步。",
+    file: "games/simon.html",
+    tag: "记忆"
+  },
+  {
     title: "邪王真眼 · 光点挑战",
     desc: "20 秒内点掉不断冒出来的金色光点，看你能抓几个。鼠标和手指都行。",
     file: "games/rikka-eye.html",
