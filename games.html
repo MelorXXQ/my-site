@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%233b2160'/%3E%3Ccircle cx='32' cy='32' r='12' fill='none' stroke='%23e7b53f' stroke-width='5'/%3E%3Ccircle cx='32' cy='32' r='3.5' fill='%23e7b53f'/%3E%3C/svg%3E">
+<title>游戏 · XXQ</title>
+<meta name="description" content="XXQ 的游戏柜：自己写的网页小游戏，点开就能玩。">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="mark">X</span><span>XXQ</span></a>
+    <nav class="menu" aria-label="主导航">
+      <a href="index.html">首页</a>
+      <a href="works.html">作品</a>
+      <a href="games.html" class="active" aria-current="page">游戏</a>
+      <a href="about.html">关于</a>
+      <a href="contact.html">联系</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="section" style="border-top:none; padding-top:64px">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <span class="eyebrow">Playground</span>
+          <h2>游戏柜</h2>
+        </div>
+        <p class="sub">自己写的网页小游戏，纯前端、不用装东西，点开就能玩。手机上也能点。</p>
+      </div>
+
+      <div class="game-grid" data-games data-slots="3"></div>
+
+      <noscript><p class="sub">游戏列表需要开启 JavaScript 才能显示。</p></noscript>
+
+      <div class="note reveal" style="margin-top:26px">
+        <b>想往里加新游戏？</b>把写好的 HTML 放进 <code>games/</code> 目录，再到 <code>assets/js/games.js</code> 的列表里照着现有格式加一行（标题、一句话说明、文件路径），刷新就出现了。
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="wrap">
+      <div class="cta-inner reveal">
+        <div>
+          <h2>你的分数打不上去？</h2>
+          <p>截图发我，我可以告诉你哪个环节最拖后腿。</p>
+        </div>
+        <a class="btn btn-light" href="contact.html">找我聊聊</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <p>© <span id="year">2026</span> XXQ · 个人主页 · 静态站点</p>
+    <p><a href="index.html">首页</a> · <a href="works.html">作品</a> · <a href="games.html">游戏</a> · <a href="about.html">关于</a> · <a href="contact.html">联系</a></p>
+  </div>
+</footer>
+
+<script src="assets/js/games.js" defer></script>
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>
