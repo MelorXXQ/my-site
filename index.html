@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XXQ · 个人主页</title>
+<meta name="description" content="XXQ 的个人主页：前端与 Python 作品、技能清单和联系方式。">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="mark">X</span><span>XXQ</span></a>
+    <nav class="menu" aria-label="主导航">
+      <a href="index.html" class="active" aria-current="page">首页</a>
+      <a href="works.html">作品</a>
+      <a href="about.html">关于</a>
+      <a href="contact.html">联系</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- ===== 首屏 ===== -->
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="kicker">Personal Portfolio · 2026</span>
+        <h1 class="hero-title">你好，我是<em>XXQ</em>。<br>把想法用代码跑起来。</h1>
+        <p class="hero-lead">南宁，前端与 Python，100 米 / 200 米短跑。喜欢把零散的技术拼成真能用的东西——一个页面、一段脚本，或者一双跑鞋和一条山道。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="works.html">看看作品 <span aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="contact.html">聊聊合作</a>
+        </div>
+        <div class="hero-meta">
+          <div><b>6</b><span>作品 / 侧项目</span></div>
+          <div><b>3</b><span>年自学编程</span></div>
+          <div><b>2</b><span>短跑主项</span></div>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="ring"></div>
+        <div class="glyph">X</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 精选作品 ===== -->
+  <section class="section" id="featured">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <span class="eyebrow">Selected Work</span>
+          <h2>最近在做的三件事</h2>
+        </div>
+        <p class="sub">挑了几个自己最常打开的项目，代码、界面和踩过的坑都还在。</p>
+      </div>
+
+      <div class="grid g3">
+        <article class="card reveal">
+          <div class="thumb t1"><span class="float">前端</span><span class="num">01</span></div>
+          <div class="card-body">
+            <h3>训练日志面板</h3>
+            <p>把每次短跑的分段成绩录进去，自动算出配速、进步曲线和当月训练量。</p>
+            <div class="card-meta">
+              <span class="chip accent">Vanilla JS</span>
+              <span class="chip">数据可视化</span>
+              <span class="chip">LocalStorage</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card reveal">
+          <div class="thumb t2"><span class="float">Python</span><span class="num">02</span></div>
+          <div class="card-body">
+            <h3>文件整理脚本</h3>
+            <p>按类型、日期把下载目录里的文件分箱归档，支持预览模式，跑之前先看会发生什么。</p>
+            <div class="card-meta">
+              <span class="chip accent">Python</span>
+              <span class="chip">CLI</span>
+              <span class="chip">自动化</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card reveal">
+          <div class="thumb t3"><span class="float">工具</span><span class="num">03</span></div>
+          <div class="card-body">
+            <h3>本地模型部署笔记</h3>
+            <p>在笔记本上跑通量化模型的完整步骤：环境、显存估算、常见报错对照表。</p>
+            <div class="card-meta">
+              <span class="chip accent">Linux</span>
+              <span class="chip">文档</span>
+              <span class="chip">排错</span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <p style="margin-top:28px"><a class="btn btn-ghost" href="works.html">查看全部作品</a></p>
+    </div>
+  </section>
+
+  <!-- ===== 技能 ===== -->
+  <section class="section" id="skills">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <span class="eyebrow">Stack</span>
+          <h2>我手上这些工具</h2>
+        </div>
+        <p class="sub">进度条不是考试分数，只是「最近用得顺不顺手」的自评。</p>
+      </div>
+
+      <div class="bars reveal">
+        <div class="bar"><span>HTML / CSS</span><i style="--v:88%"></i></div>
+        <div class="bar"><span>JavaScript</span><i style="--v:78%"></i></div>
+        <div class="bar"><span>Python</span><i style="--v:82%"></i></div>
+        <div class="bar"><span>Linux / 命令行</span><i style="--v:66%"></i></div>
+        <div class="bar"><span>Git / GitHub</span><i style="--v:70%"></i></div>
+        <div class="bar"><span>剪辑与视觉</span><i style="--v:62%"></i></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA ===== -->
+  <section class="cta">
+    <div class="wrap">
+      <div class="cta-inner reveal">
+        <div>
+          <h2>有想法，或者只是想聊聊技术？</h2>
+          <p>写邮件、发消息都行，我一般两天内回。</p>
+        </div>
+        <a class="btn btn-light" href="contact.html">联系我</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <p>© <span id="year">2026</span> XXQ · 本站为静态模板，文案与项目可自行替换</p>
+    <p><a href="works.html">作品</a> · <a href="about.html">关于</a> · <a href="contact.html">联系</a></p>
+  </div>
+</footer>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>
