@@ -168,9 +168,9 @@
           <span class="trap-tag">WARNING · 请勿触碰</span>
           <p class="trap-note">这里什么都没有，只有一个坑。真的，别按。</p>
         </div>
-        <a class="trap-btn" href="https://bili2233.cn/dPWUQHP" target="_blank" rel="noopener noreferrer">
+        <button class="trap-btn" type="button" id="trap-open" aria-haspopup="dialog" aria-controls="trap-modal">
           <span>不要点！</span>
-        </a>
+        </button>
       </div>
     </div>
   </section>
@@ -186,5 +186,18 @@
 
 <script src="assets/js/games.js" defer></script>
 <script src="assets/js/main.js" defer></script>
+
+<!-- ===== 不要点：弹窗 ===== -->
+<div class="trap-modal" id="trap-modal" hidden>
+  <div class="trap-card" role="dialog" aria-modal="true" aria-label="你点了">
+    <img class="trap-shot" src="assets/img/trap-shoe.webp" alt="白色裤脚、皮鞋和支架" width="300" height="188">
+    <div class="trap-actions">
+      <a class="trap-go" href="https://bili2233.cn/dPWUQHP" target="_blank" rel="noopener noreferrer">哈哈哈哈，被骗了吧，一边玩去吧</a>
+      <a class="trap-exit" href="https://bili2233.cn/dPWUQHP" target="_blank" rel="noopener noreferrer">退出</a>
+    </div>
+    <button class="trap-ghost" type="button" id="trap-close" aria-label="关闭"></button>
+  </div>
+  <audio id="trap-audio" src="assets/audio/trap.mp3" preload="auto"></audio>
+</div>
 </body>
 </html>
