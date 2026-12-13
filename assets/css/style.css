@@ -1382,3 +1382,96 @@ footer { border-top: 1px solid rgba(255, 255, 255, 0.08); }
 @media (hover: none), (pointer: coarse) {
   .cursor-glow { display: none; }
 }
+/* ---------- 「不要点！」互动框 ---------- */
+.trap { padding: 0 0 76px; }
+
+.trap-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 26px;
+  padding: 26px 30px;
+  border-radius: 22px;
+  background:
+    radial-gradient(120% 130% at 6% -40%, rgba(255, 255, 255, 0.10), transparent 58%),
+    linear-gradient(135deg, rgba(122, 24, 50, 0.34), rgba(58, 12, 32, 0.30));
+  border: 1px solid rgba(255, 128, 156, 0.24);
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 26px 50px -36px rgba(0, 0, 0, 0.95);
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.trap-box:hover {
+  border-color: rgba(255, 150, 175, 0.42);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 26px 56px -32px rgba(180, 40, 80, 0.55);
+}
+
+.trap-tag {
+  display: inline-block;
+  margin-bottom: 8px;
+  font-size: 11.5px;
+  letter-spacing: 0.2em;
+  color: #f2a3b6;
+}
+
+.trap-note {
+  max-width: 32ch;
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: #dcc4cf;
+}
+
+.trap-btn {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 13px 34px;
+  border-radius: 999px;
+  font-family: "Noto Serif SC", Georgia, serif;
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 1.3;
+  color: #ffe4eb;
+  background:
+    radial-gradient(120% 130% at 18% -45%, rgba(255, 255, 255, 0.44), transparent 58%),
+    linear-gradient(135deg, rgba(198, 54, 88, 0.84), rgba(130, 20, 52, 0.80));
+  border: 1px solid rgba(255, 162, 186, 0.48);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 10px 28px -14px rgba(200, 40, 80, 0.85);
+  animation: trapPulse 3.4s ease-in-out infinite;
+  transition: transform 0.18s ease, box-shadow 0.3s ease;
+}
+
+.trap-btn small {
+  font-family: "Noto Sans SC", sans-serif;
+  font-size: 10.5px;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  color: #ffcbd8;
+  opacity: 0.85;
+}
+
+.trap-btn:hover {
+  transform: translateY(-2px) rotate(-1.2deg);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 18px 38px -12px rgba(222, 52, 96, 0.95);
+}
+
+.trap-btn:active { transform: translateY(1px) scale(0.985); }
+
+@keyframes trapPulse {
+  0%, 100% { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.40), 0 10px 26px -16px rgba(200, 40, 80, 0.75); }
+  50% { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 14px 42px -10px rgba(232, 62, 108, 0.95); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trap-btn { animation: none; }
+}
+
+@media (max-width: 720px) {
+  .trap { padding-bottom: 56px; }
+  .trap-box { padding: 20px 18px; gap: 16px; }
+  .trap-btn { width: 100%; padding: 13px 20px; font-size: 19px; }
+}
