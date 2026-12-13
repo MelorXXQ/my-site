@@ -147,3 +147,95 @@
     });
   }
 })();
+
+/* ---------- 7. 彩蛋：邪王真眼开眼
+   电脑：↑↑↓↓←→←→ B A
+   手机：连点品牌标记或首屏金色徽章 7 下
+*/
+(function () {
+  "use strict";
+
+  var KONAMI = ["arrowup", "arrowup", "arrowdown", "arrowdown", "arrowleft", "arrowright", "arrowleft", "arrowright", "b", "a"];
+  var buffer = [];
+  var taps = 0, tapTimer = null;
+  var egg = null, hideTimer = null;
+
+  function build() {
+    var box = document.createElement("div");
+    box.className = "egg";
+    box.setAttribute("role", "dialog");
+    box.setAttribute("aria-label", "邪王真眼");
+
+    var halo = document.createElement("div");
+    halo.className = "egg-halo";
+
+    var inner = document.createElement("div");
+    inner.className = "egg-inner";
+
+    var img = document.createElement("img");
+    img.src = "assets/img/rikka-egg.jpg";
+    img.alt = "小鸟游六花张开双臂";
+
+    var line = document.createElement("p");
+    line.className = "egg-line";
+    line.innerHTML = "邪王真眼，开眼。<span>不可视境界线，又往前推了一格。</span>";
+
+    var close = document.createElement("button");
+    close.className = "egg-close";
+    close.type = "button";
+    close.textContent = "收起来";
+    close.addEventListener("click", hide);
+
+    inner.appendChild(img);
+    inner.appendChild(line);
+    box.appendChild(halo);
+    box.appendChild(inner);
+    box.appendChild(close);
+    box.addEventListener("click", function (ev) {
+      if (ev.target === box) hide();
+    });
+    document.body.appendChild(box);
+    return box;
+  }
+
+  function show() {
+    if (!egg) egg = build();
+    egg.classList.add("show");
+    window.clearTimeout(hideTimer);
+    hideTimer = window.setTimeout(hide, 6500);
+  }
+
+  function hide() {
+    if (egg) egg.classList.remove("show");
+    window.clearTimeout(hideTimer);
+  }
+
+  document.addEventListener("keydown", function (ev) {
+    if (ev.key === "Escape") { hide(); return; }
+    var k = String(ev.key || "").toLowerCase();
+    buffer.push(k);
+    if (buffer.length > KONAMI.length) buffer.shift();
+    if (buffer.length === KONAMI.length && buffer.join(",") === KONAMI.join(",")) {
+      buffer = [];
+      show();
+    }
+  });
+
+  function tap() {
+    taps += 1;
+    window.clearTimeout(tapTimer);
+    tapTimer = window.setTimeout(function () { taps = 0; }, 1800);
+    if (taps >= 7) { taps = 0; show(); }
+  }
+
+  document.querySelectorAll(".brand .mark, .hero-badge").forEach(function (el) {
+    el.addEventListener("click", function (ev) {
+      if (el.classList.contains("mark")) ev.preventDefault();
+      tap();
+    });
+  });
+
+  if (window.console && console.log) {
+    console.log("%c彩蛋：试试 ↑↑↓↓←→←→BA", "color:#a674cf;font-size:13px");
+  }
+})();
