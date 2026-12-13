@@ -1923,3 +1923,23 @@ summary:focus-visible,
   .gi-chess img, .gi-eye img { width: 90px; height: 90px; }
   .gi-chip i { width: 80px; height: 80px; }
 }
+
+/* ================= 全站字体：得意黑 ================= */
+@font-face {
+  font-family: "Smiley Sans";
+  src: url("../fonts/SmileySans-Oblique.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+html,
+body {
+  font-family: "Smiley Sans", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif !important;
+}
+
+body :not(code):not(pre):not(kbd):not(samp):not(textarea) {
+  font-family: "Smiley Sans", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif !important;
+}
+
+.gi-uno i { font-style: normal; }
