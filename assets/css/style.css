@@ -1778,9 +1778,9 @@ summary:focus-visible,
 .thumb .num.word {
   justify-self: end;
   align-self: end;
-  margin: 0 0 10px 0;
+  margin: 0 4px 8px 0;
   max-width: 100%;
-  font-size: clamp(34px, 3.6vw, 52px);
+  font-size: clamp(44px, 5.2vw, 78px);
   letter-spacing: 0.02em;
   line-height: 1.1;
   white-space: nowrap;
@@ -1917,7 +1917,7 @@ summary:focus-visible,
 }
 
 @media (max-width: 720px) {
-  .thumb .num.word { font-size: clamp(30px, 9vw, 46px); margin-bottom: 8px; }
+  .thumb .num.word { font-size: clamp(38px, 12vw, 60px); margin-bottom: 6px; }
   .game-icon { width: 92px; height: 92px; }
   .gi-simon { width: 86px; height: 86px; }
   .gi-chess img, .gi-eye img { width: 90px; height: 90px; }
