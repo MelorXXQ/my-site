@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%233b2160'/%3E%3Ccircle cx='32' cy='32' r='12' fill='none' stroke='%23e7b53f' stroke-width='5'/%3E%3Ccircle cx='32' cy='32' r='3.5' fill='%23e7b53f'/%3E%3C/svg%3E">
+<title>西蒙记忆 · 小游戏</title>
+<style>body{margin:0;min-height:100vh;background:#0b0d17;}</style>
+</head>
+<body>  <!-- =================================================================== -->
+
+  <style>
+    /* 所有选择器都带 #simon-game 前缀，样式不会外泄 */
+    #simon-game{
+      --bg:#0a0c12; --text:#eef1f7; --muted:#8b93a6;
+      --g:#1e9e5a; --g-on:#4ff0a0; --g-glow:rgba(79,240,160,.6);
+      --r:#c2382b; --r-on:#ff6f62; --r-glow:rgba(255,111,98,.6);
+      --y:#c99914; --y-on:#ffd95c; --y-glow:rgba(255,217,92,.6);
+      --b:#1f6cb0; --b-on:#5cb8ff; --b-glow:rgba(92,184,255,.6);
+      --c:#0f8f8f; --c-on:#46e0d8; --c-glow:rgba(70,224,216,.6);
+      --p:#6b3fa0; --p-on:#b98cff; --p-glow:rgba(185,140,255,.6);
+      display:block; box-sizing:border-box;
+      background:radial-gradient(700px 420px at 50% -10%, #1a2033 0%, transparent 62%), var(--bg);
+      color:var(--text);
+      font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+      padding:26px 18px 30px; border-radius:20px;
+      -webkit-tap-highlight-color:transparent;
+    }
+    #simon-game *{box-sizing:border-box}
+    #simon-game .app{width:100%;max-width:420px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:15px}
+    #simon-game h2{
+      margin:0 0 6px;font-size:23px;font-weight:600;letter-spacing:.24em;text-indent:.24em;text-align:center;
+      background:linear-gradient(180deg,#fff,#a9b4cc);-webkit-background-clip:text;background-clip:text;color:transparent;
+    }
+    #simon-game .sub{margin:0;font-size:12px;color:var(--muted);letter-spacing:.04em;text-align:center}
+    #simon-game .modes{display:flex;width:100%;padding:4px;gap:4px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.08);border-radius:14px}
+    #simon-game .mode-btn{
+      flex:1;border:0;border-radius:11px;padding:9px 6px;cursor:pointer;font-family:inherit;font-size:13px;
+      letter-spacing:.06em;background:transparent;color:#98a1b5;transition:all .18s ease;
+    }
+    #simon-game .mode-btn.active{background:linear-gradient(180deg,rgba(255,255,255,.15),rgba(255,255,255,.07));color:#fff;font-weight:600}
+    #simon-game .hud{
+      width:100%;display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:8px;
+      background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015));
+      border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:10px 6px;
+    }
+    #simon-game .hud-item{display:flex;flex-direction:column;align-items:center;gap:4px}
+    #simon-game .label{font-size:10.5px;color:var(--muted);letter-spacing:.16em}
+    #simon-game .value{font-size:19px;font-weight:600;font-variant-numeric:tabular-nums}
+    #simon-game .value.small{font-size:12.5px;font-weight:500;color:#cfd6e6}
+    #simon-game .stage{position:relative;width:min(84vw,352px);aspect-ratio:1/1}
+    #simon-game .board4,#simon-game .board6{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .22s ease}
+    #simon-game .stage.m4 .board4,#simon-game .stage.m6 .board6{opacity:1;pointer-events:auto}
+    #simon-game .board4{
+      display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:7px;padding:7px;border-radius:50%;
+      background:#0d0f15;box-shadow:0 30px 70px -24px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.06),inset 0 0 40px rgba(0,0,0,.9);
+    }
+    #simon-game .board6{filter:drop-shadow(0 26px 60px rgba(0,0,0,.85))}
+    #simon-game svg.hex{width:100%;height:100%;display:block;overflow:visible}
+    #simon-game .pad{
+      position:relative;border:0;padding:0;cursor:pointer;font-family:inherit;opacity:.8;filter:saturate(1.02);
+      transition:opacity .1s ease,background .1s ease,fill .1s ease,box-shadow .12s ease,transform .09s ease;
+    }
+    #simon-game .pad.green{background:var(--g);--on:var(--g-on);--glow:var(--g-glow)}
+    #simon-game .pad.red{background:var(--r);--on:var(--r-on);--glow:var(--r-glow)}
+    #simon-game .pad.yellow{background:var(--y);--on:var(--y-on);--glow:var(--y-glow)}
+    #simon-game .pad.blue{background:var(--b);--on:var(--b-on);--glow:var(--b-glow)}
+    #simon-game .board4 .pad::after{
+      content:"";position:absolute;inset:0;border-radius:inherit;
+      background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.2),transparent 62%);opacity:.6;pointer-events:none;
+    }
+    #simon-game .board4 .pad.green{border-radius:100% 6px 6px 6px}
+    #simon-game .board4 .pad.red{border-radius:6px 100% 6px 6px}
+    #simon-game .board4 .pad.yellow{border-radius:6px 6px 6px 100%}
+    #simon-game .board4 .pad.blue{border-radius:6px 6px 100% 6px}
+    #simon-game .board4 .pad.on{background:var(--on);opacity:1;box-shadow:0 0 26px 4px var(--glow),inset 0 0 34px rgba(255,255,255,.55)}
+    #simon-game .sector{stroke:#0b0d12;stroke-width:1.8;stroke-linejoin:round;fill:var(--base);opacity:.82;transition:fill .1s ease,opacity .1s ease}
+    #simon-game .sector.green{--base:var(--g);--on:var(--g-on);--glow:var(--g-glow)}
+    #simon-game .sector.red{--base:var(--r);--on:var(--r-on);--glow:var(--r-glow)}
+    #simon-game .sector.yellow{--base:var(--y);--on:var(--y-on);--glow:var(--y-glow)}
+    #simon-game .sector.blue{--base:var(--b);--on:var(--b-on);--glow:var(--b-glow)}
+    #simon-game .sector.cyan{--base:var(--c);--on:var(--c-on);--glow:var(--c-glow)}
+    #simon-game .sector.purple{--base:var(--p);--on:var(--p-on);--glow:var(--p-glow)}
+    #simon-game .sector.on{fill:var(--on);opacity:1;filter:drop-shadow(0 0 4px var(--glow)) drop-shadow(0 0 12px var(--glow))}
+    #simon-game .mark{fill:rgba(255,255,255,.42);pointer-events:none;transition:fill .1s ease}
+    #simon-game .sector.on + .mark{fill:rgba(255,255,255,.92)}
+    #simon-game .center{
+      position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:5;width:35%;aspect-ratio:1/1;border-radius:50%;
+      display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+      background:radial-gradient(circle at 50% 34%,#232a3a,#0c0e14 72%);border:1px solid rgba(255,255,255,.1);
+      box-shadow:0 0 0 7px #0b0d12,0 12px 30px rgba(0,0,0,.75);cursor:pointer;color:#dfe5f2;user-select:none;
+    }
+    #simon-game .center .big{font-size:27px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1}
+    #simon-game .center .cap{font-size:9.5px;letter-spacing:.18em;color:var(--muted)}
+    #simon-game .controls{width:100%;display:flex;gap:10px}
+    #simon-game button.btn{
+      flex:1;border:1px solid rgba(255,255,255,.08);border-radius:13px;padding:12px 10px;font-size:14px;font-family:inherit;
+      letter-spacing:.06em;cursor:pointer;background:rgba(255,255,255,.05);color:#dfe5f2;transition:background .15s ease,transform .08s ease;
+    }
+    #simon-game button.btn:active{transform:translateY(1px)}
+    #simon-game .btn.primary{
+      background:linear-gradient(180deg,#3b6ef0,#2a4fc4);border-color:rgba(255,255,255,.18);color:#fff;font-weight:600;
+      box-shadow:0 10px 24px -12px rgba(59,110,240,.9);
+    }
+    #simon-game .btn.ghost{flex:0 0 34%}
+    #simon-game .tips{margin:0;font-size:11.5px;color:#5f6779;letter-spacing:.05em;text-align:center;line-height:1.75}
+    #simon-game kbd{font-family:inherit;font-size:10.5px;color:#aab2c4;border:1px solid rgba(255,255,255,.14);border-radius:5px;padding:1px 5px;background:rgba(255,255,255,.05)}
+    #simon-game .shake{animation:simon-shake .32s ease}
+    @keyframes simon-shake{
+      0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}
+      40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}
+    }
+    @media (max-width:420px){
+      #simon-game .stage{width:min(84vw,320px)}
+      #simon-game .value{font-size:17px}
+      #simon-game h2{font-size:20px}
+    }
+  </style>
+
+  <div id="simon-game" data-simon>
+    <div class="app">
+      <div>
+        <h2>西蒙记忆</h2>
+        <p class="sub">看一遍闪烁顺序，再照着按回去</p>
+      </div>
+
+      <div class="modes">
+        <button class="mode-btn active" data-mode="4">经典 · 4 色</button>
+        <button class="mode-btn" data-mode="6">进阶 · 6 色</button>
+      </div>
+
+      <div class="hud">
+        <div class="hud-item"><span class="label">回合</span><span class="value" data-role="round">0</span></div>
+        <div class="hud-item"><span class="label">最高</span><span class="value" data-role="best">0</span></div>
+        <div class="hud-item"><span class="label">状态</span><span class="value small" data-role="status">准备就绪</span></div>
+      </div>
+
+      <div class="stage m4" data-role="stage">
+        <div class="board4" data-role="board4">
+          <button class="pad green"  data-color="green"  aria-label="绿色"></button>
+          <button class="pad red"    data-color="red"    aria-label="红色"></button>
+          <button class="pad yellow" data-color="yellow" aria-label="黄色"></button>
+          <button class="pad blue"   data-color="blue"   aria-label="蓝色"></button>
+        </div>
+
+        <div class="board6" data-role="board6">
+          <svg class="hex" viewBox="0 0 100 100" aria-label="六色扇区">
+            <path class="sector red"    data-color="red"    d="M50 50 L50 1 L92.4 25.5 Z"></path>
+            <circle class="mark" cx="66.5" cy="21.4" r="2.6"></circle>
+
+            <path class="sector yellow" data-color="yellow" d="M50 50 L92.4 25.5 L92.4 74.5 Z"></path>
+            <rect class="mark" x="80.6" y="47.6" width="4.8" height="4.8" rx=".8"></rect>
+
+            <path class="sector green"  data-color="green"  d="M50 50 L92.4 74.5 L50 99 Z"></path>
+            <path class="mark" d="M66.5 82.2 L69.9 75.2 L63.1 75.2 Z"></path>
+
+            <path class="sector cyan"   data-color="cyan"   d="M50 50 L50 99 L7.6 74.5 Z"></path>
+            <path class="mark" d="M33.5 82.2 L36.9 78.6 L33.5 75 L30.1 78.6 Z"></path>
+
+            <path class="sector blue"   data-color="blue"   d="M50 50 L7.6 74.5 L7.6 25.5 Z"></path>
+            <rect class="mark" x="14.6" y="48.4" width="4.8" height="3.2" rx="1.6"></rect>
+
+            <path class="sector purple" data-color="purple" d="M50 50 L7.6 25.5 L50 1 Z"></path>
+            <rect class="mark" x="31.9" y="19" width="3.2" height="4.8" rx="1.6"></rect>
+          </svg>
+        </div>
+
+        <div class="center" data-role="center">
+          <span class="big" data-role="centerBig">0</span>
+          <span class="cap" data-role="centerCap">开始</span>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button class="btn primary" data-role="start">开始游戏</button>
+        <button class="btn ghost" data-role="sound">音效 开</button>
+      </div>
+
+      <p class="tips" data-role="tips">
+        四个颜色音高不同，靠耳朵记更省力<br>
+        键盘 <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> <kbd>4</kbd> 对应 绿 红 黄 蓝
+      </p>
+    </div>
+  </div>
+
+  <script>
+  (function(){
+    "use strict";
+
+    var MODES = {
+      "4": { colors:["green","red","yellow","blue"],
+             freqs:[415, 311, 252, 208],
+             key:"simon-best-4",
+             gap:function(r){ return Math.max(300, 660 - r * 26); } },
+      "6": { colors:["red","yellow","green","cyan","blue","purple"],
+             freqs:[261.63, 293.66, 329.63, 392.00, 440.00, 523.25],
+             key:"simon-best-6",
+             gap:function(r){ return Math.max(340, 720 - r * 18); } }
+    };
+
+    function init(root){
+      if (root.dataset.simonReady === "1") return;
+      root.dataset.simonReady = "1";
+
+      function $(role){ return root.querySelector('[data-role="' + role + '"]'); }
+
+      var stage = $("stage"), board4 = $("board4"), board6 = $("board6");
+      var startBtn = $("start"), soundBtn = $("sound"), centerBtn = $("center");
+      var roundVal = $("round"), bestVal = $("best"), statusVal = $("status");
+      var centerBig = $("centerBig"), centerCap = $("centerCap"), tips = $("tips");
+
+      var mode = "4";
+      var seq = [], step = 0, roundNum = 0;
+      var locked = true, running = false, armed = false, soundOn = true;
+      var timers = [], gen = 0, actx = null;
+
+      function cfg(){ return MODES[mode]; }
+      function activeBoard(){ return mode === "4" ? board4 : board6; }
+
+      function ensureAudio(){
+        if (!actx){
+          var AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return null;
+          actx = new AC();
+        }
+        if (actx.state === "suspended") actx.resume();
+        return actx;
+      }
+      function tone(freq, dur, delay, gainVal){
+        if (!soundOn) return;
+        var ac = ensureAudio(); if (!ac) return;
+        dur = dur || 0.30; delay = delay || 0; gainVal = gainVal || 0.18;
+        var t0 = ac.currentTime + delay;
+        var osc = ac.createOscillator(), g = ac.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(freq, t0);
+        g.gain.setValueAtTime(0.0001, t0);
+        g.gain.linearRampToValueAtTime(gainVal, t0 + 0.012);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+        osc.connect(g); g.connect(ac.destination);
+        osc.start(t0); osc.stop(t0 + dur + 0.04);
+      }
+      function buzz(){
+        if (!soundOn) return;
+        var ac = ensureAudio(); if (!ac) return;
+        var t0 = ac.currentTime;
+        var osc = ac.createOscillator(), g = ac.createGain();
+        osc.type = "square";
+        osc.frequency.setValueAtTime(150, t0);
+        osc.frequency.exponentialRampToValueAtTime(58, t0 + 0.44);
+        g.gain.setValueAtTime(0.0001, t0);
+        g.gain.linearRampToValueAtTime(0.15, t0 + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.5);
+        osc.connect(g); g.connect(ac.destination);
+        osc.start(t0); osc.stop(t0 + 0.55);
+      }
+      function sleep(ms){
+        return new Promise(function(res){
+          var id = setTimeout(function(){
+            timers = timers.filter(function(t){ return t !== id; });
+            res();
+          }, ms);
+          timers.push(id);
+        });
+      }
+      function clearTimers(){ timers.forEach(clearTimeout); timers = []; }
+
+      function padOf(color){ return activeBoard().querySelector('[data-color="' + color + '"]'); }
+      function light(idx, dur){
+        var p = padOf(cfg().colors[idx]);
+        if (!p) return;
+        p.classList.add("on");
+        var id = setTimeout(function(){
+          p.classList.remove("on");
+          timers = timers.filter(function(t){ return t !== id; });
+        }, dur || 280);
+        timers.push(id);
+      }
+      function setStatus(t){ statusVal.textContent = t; }
+      function paintCenter(){
+        centerBig.textContent = roundNum;
+        centerCap.textContent = running
+          ? (locked ? "观察" : "你的回合")
+          : (roundNum > 0 ? "再来" : "开始");
+      }
+      function loadBest(){
+        var b = 0;
+        try { b = parseInt(localStorage.getItem(cfg().key) || "0", 10) || 0; } catch(e){ b = 0; }
+        bestVal.textContent = b;
+        return b;
+      }
+
+      async function playSequence(myGen){
+        locked = true; paintCenter(); setStatus("看好…");
+        await sleep(420);
+        if (myGen !== gen) return;
+        var gap = cfg().gap(roundNum);
+        for (var k = 0; k < seq.length; k++){
+          if (myGen !== gen) return;
+          var i = seq[k];
+          light(i, Math.min(300, gap * 0.6));
+          tone(cfg().freqs[i], gap / 1000 * 0.85);
+          await sleep(gap);
+        }
+        if (myGen !== gen) return;
+        step = 0; locked = false;
+        setStatus("轮到你了"); paintCenter();
+      }
+      async function nextRound(myGen){
+        roundNum++;
+        roundVal.textContent = roundNum;
+        seq.push(Math.floor(Math.random() * cfg().colors.length));
+        await sleep(140);
+        if (myGen !== gen) return;
+        await playSequence(myGen);
+      }
+      function startGame(){
+        gen++;
+        var myGen = gen;
+        clearTimers(); ensureAudio();
+        seq = []; step = 0; roundNum = 0;
+        running = true; locked = true;
+        roundVal.textContent = "0";
+        startBtn.textContent = "重新开始";
+        setStatus("开始");
+        activeBoard().classList.remove("shake");
+        nextRound(myGen);
+      }
+      function gameOver(){
+        running = false; locked = true;
+        buzz();
+        var ab = activeBoard();
+        ab.classList.remove("shake");
+        void ab.offsetWidth;
+        ab.classList.add("shake");
+        var score = Math.max(0, roundNum - 1);
+        var best = loadBest();
+        if (score > best){
+          try { localStorage.setItem(cfg().key, String(score)); } catch(e){}
+          bestVal.textContent = score;
+          setStatus("新纪录 " + score + " 步");
+        } else {
+          setStatus("断在第 " + roundNum + " 回合");
+        }
+        startBtn.textContent = "再来一局";
+        paintCenter();
+      }
+      function press(color){
+        if (locked || !running) return;
+        var c = cfg();
+        var idx = c.colors.indexOf(color);
+        if (idx < 0) return;
+        light(idx, 220);
+        tone(c.freqs[idx], 0.24);
+        if (idx === seq[step]){
+          step++;
+          if (step === seq.length){
+            locked = true;
+            setStatus("很好 ✓");
+            paintCenter();
+            var myGen = gen;
+            setTimeout(function(){
+              if (running && myGen === gen) nextRound(myGen);
+            }, 620);
+          }
+        } else {
+          gameOver();
+        }
+      }
+      function setMode(m){
+        if (m === mode) return;
+        mode = m; gen++; clearTimers();
+        running = false; locked = true;
+        seq = []; step = 0; roundNum = 0;
+        roundVal.textContent = "0";
+        startBtn.textContent = "开始游戏";
+        stage.classList.toggle("m4", m === "4");
+        stage.classList.toggle("m6", m === "6");
+        Array.prototype.forEach.call(root.querySelectorAll(".pad, .sector"), function(p){ p.classList.remove("on"); });
+        loadBest();
+        if (m === "4"){
+          setStatus("经典四色");
+          tips.innerHTML = '四个颜色音高不同，靠耳朵记更省力<br>键盘 <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> <kbd>4</kbd> 对应 绿 红 黄 蓝';
+        } else {
+          setStatus("进阶六色");
+          tips.innerHTML = '图形标记可辅助辨色，六个音是上行五声音阶<br>键盘 <kbd>1</kbd>–<kbd>6</kbd> 顺时针对应 红 黄 绿 青 蓝 紫';
+        }
+        paintCenter();
+      }
+
+      /* 事件：全部绑在 root 上，不往 document 上挂全局监听 */
+      root.addEventListener("pointerdown", function(e){
+        armed = true;
+        var el = e.target.closest("[data-color]");
+        if (!el || !root.contains(el)) return;
+        e.preventDefault();
+        press(el.dataset.color);
+      });
+
+      Array.prototype.forEach.call(root.querySelectorAll(".mode-btn"), function(b){
+        b.addEventListener("click", function(){
+          Array.prototype.forEach.call(root.querySelectorAll(".mode-btn"), function(x){ x.classList.remove("active"); });
+          b.classList.add("active");
+          setMode(b.dataset.mode);
+        });
+      });
+
+      startBtn.addEventListener("click", startGame);
+      centerBtn.addEventListener("click", function(){ if (!running) startGame(); });
+      soundBtn.addEventListener("click", function(){
+        soundOn = !soundOn;
+        soundBtn.textContent = soundOn ? "音效 开" : "音效 关";
+        if (soundOn){ ensureAudio(); tone(520, 0.12, 0, 0.13); }
+      });
+
+      document.addEventListener("keydown", function(e){
+        if (!armed || e.repeat) return;
+        var k = e.key.toLowerCase();
+        if (k === " " || k === "enter"){
+          if (!running){ e.preventDefault(); startGame(); }
+          return;
+        }
+        var m = mode === "4"
+          ? { "1":"green", "2":"red", "3":"yellow", "4":"blue" }
+          : { "1":"red", "2":"yellow", "3":"green", "4":"cyan", "5":"blue", "6":"purple" };
+        if (m[k] && running) press(m[k]);
+      });
+
+      loadBest();
+      paintCenter();
+    }
+
+    Array.prototype.forEach.call(document.querySelectorAll("[data-simon]"), init);
+  })();
+  </script>
+
+  <!-- =================================================================== --><a href="../games.html" style="position:fixed;left:14px;top:14px;z-index:99999;font:500 13px/1 &quot;Noto Sans SC&quot;,system-ui,sans-serif;color:#3b2160;background:rgba(255,255,255,.94);border:1px solid #e0d5ef;border-radius:999px;padding:9px 14px;text-decoration:none;box-shadow:0 6px 18px rgba(59,33,96,.16)">← 游戏柜</a>
+</body>
+</html>
