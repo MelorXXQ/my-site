@@ -689,6 +689,14 @@ details.more li::before {
 
 .info b { font-weight: 500; }
 
+.info a {
+  color: inherit;
+  border-bottom: 1px solid var(--line);
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.info a:hover { color: var(--accent); border-color: var(--accent); }
+
 .copy {
   flex: none;
   padding: 6px 12px;
