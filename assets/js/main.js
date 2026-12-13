@@ -305,3 +305,24 @@
     el.classList.remove("on");
   });
 })();
+/* ---------- 8. 「不要点！」 ---------- */
+(function () {
+  "use strict";
+
+  var btn = document.querySelector(".trap-btn");
+  if (!btn) return;
+
+  btn.addEventListener("click", function () {
+    var t = document.querySelector(".toast");
+    if (!t) {
+      t = document.createElement("div");
+      t.className = "toast";
+      t.setAttribute("role", "status");
+      document.body.appendChild(t);
+    }
+    t.textContent = "你点了。祝你好运。";
+    t.classList.add("show");
+    window.clearTimeout(t._timer);
+    t._timer = window.setTimeout(function () { t.classList.remove("show"); }, 2600);
+  });
+})();
