@@ -1588,3 +1588,161 @@ footer { border-top: 1px solid rgba(255, 255, 255, 0.08); }
   .trap-go { flex: 1 1 100%; }
   .trap-exit { flex: 1 1 100%; }
 }
+/* ================= 交互反馈统一层 ================= */
+/* 所有可点的东西，用同一条缓动曲线，动作才像同一双手做的 */
+:root { --pop: cubic-bezier(0.22, 0.9, 0.26, 1); }
+
+.menu a,
+.brand,
+.btn,
+.copy,
+.filters button,
+details.more summary,
+.faq summary,
+.info a,
+.foot-inner a,
+.card,
+.game-card,
+.point,
+.info,
+.faq details,
+.thumb,
+.game-thumb,
+.thumb .num,
+.thumb .float {
+  transition:
+    transform 0.26s var(--pop),
+    box-shadow 0.32s ease,
+    border-color 0.3s ease,
+    background 0.3s ease,
+    background-color 0.3s ease,
+    background-size 0.3s var(--pop),
+    color 0.22s ease;
+}
+
+/* 键盘操作也要看得见 */
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid rgba(216, 179, 255, 0.9);
+  outline-offset: 3px;
+  border-radius: 12px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  /* 导航 */
+  .menu a:hover {
+    transform: translateY(-1px);
+    box-shadow: inset 0 0 0 1px rgba(214, 180, 255, 0.26), 0 12px 24px -20px rgba(160, 110, 230, 0.95);
+  }
+
+  .brand:hover { transform: translateY(-1px); }
+
+  /* 按钮 */
+  .btn:hover { transform: translateY(-2px); }
+  .btn:active { transform: translateY(1px) scale(0.985); }
+  .btn-ghost:hover { border-color: rgba(214, 180, 255, 0.36); }
+
+  /* 筛选胶囊 */
+  .filters button:hover {
+    transform: translateY(-2px);
+    color: var(--ink);
+    border-color: rgba(214, 180, 255, 0.38);
+    box-shadow: 0 12px 24px -20px rgba(160, 110, 230, 0.95);
+  }
+
+  /* 折叠块 */
+  details.more summary:hover,
+  .faq summary:hover { color: var(--accent-2); }
+
+  details.more summary:hover::after,
+  .faq summary:hover::after { transform: rotate(90deg) scale(1.15); }
+
+  .faq summary::after { transition: transform 0.25s var(--pop); }
+
+  /* 文字链接：下划线从左边长出来 */
+  .info a,
+  .foot-inner a {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 0 1px;
+  }
+
+  .info a:hover,
+  .foot-inner a:hover { background-size: 100% 1px; }
+
+  /* 卡片：整体抬一下，缩略图跟着放大一点 */
+  .card:hover,
+  .point:hover,
+  .info:hover,
+  .faq details:hover {
+    transform: translateY(-4px);
+    border-color: rgba(214, 180, 255, 0.34);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.28),
+      0 34px 60px -40px rgba(0, 0, 0, 0.95);
+  }
+
+  .card:hover .thumb { transform: scale(1.03); }
+  .card:hover .thumb .num { transform: translateY(-4px) scale(1.04); }
+  .card:hover .thumb .float { transform: translate(-3px, -3px); }
+
+  /* 游戏卡 */
+  .game-card:hover { transform: translateY(-5px); }
+  .game-card:hover .game-thumb { transform: scale(1.04); }
+
+  /* 复制按钮 */
+  .copy:hover { transform: translateY(-1px); }
+
+  /* 弹窗里的两个按钮 */
+  .trap-go:hover {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42), 0 16px 30px -18px rgba(220, 50, 90, 0.95);
+  }
+
+  .trap-exit:hover {
+    box-shadow: inset 0 0 18px rgba(255, 60, 60, 0.3), 0 0 22px -6px rgba(255, 70, 70, 0.55);
+  }
+
+  /* 那个隐形点必须继续保持安安静静 */
+  .trap-ghost:hover,
+  .trap-ghost:active,
+  .trap-ghost:focus { transform: none !important; box-shadow: none !important; outline: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu a,
+  .brand,
+  .btn,
+  .copy,
+  .filters button,
+  details.more summary,
+  .faq summary,
+  .info a,
+  .foot-inner a,
+  .card,
+  .game-card,
+  .point,
+  .info,
+  .faq details,
+  .thumb,
+  .game-thumb,
+  .thumb .num,
+  .thumb .float { transition: none; }
+
+  .menu a:hover,
+  .btn:hover,
+  .filters button:hover,
+  .card:hover,
+  .point:hover,
+  .info:hover,
+  .faq details:hover,
+  .game-card:hover,
+  .copy:hover { transform: none; }
+
+  .card:hover .thumb,
+  .game-card:hover .game-thumb,
+  .card:hover .thumb .num,
+  .card:hover .thumb .float { transform: none; }
+}
