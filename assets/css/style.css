@@ -1475,3 +1475,118 @@ footer { border-top: 1px solid rgba(255, 255, 255, 0.08); }
   .trap-box { padding: 20px 18px; gap: 16px; }
   .trap-btn { width: 100%; padding: 13px 20px; font-size: 19px; }
 }
+/* ---------- 「不要点」弹窗 ---------- */
+.trap-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(8, 4, 14, 0.72);
+  backdrop-filter: blur(10px) saturate(130%);
+  -webkit-backdrop-filter: blur(10px) saturate(130%);
+  animation: trapFade 0.28s ease both;
+}
+
+.trap-modal[hidden] { display: none; }
+
+.trap-card {
+  position: relative;
+  width: min(400px, 100%);
+  padding: 16px 16px 18px;
+  border-radius: 24px;
+  text-align: center;
+  background:
+    radial-gradient(120% 120% at 50% -30%, rgba(255, 120, 150, 0.22), transparent 62%),
+    linear-gradient(160deg, rgba(52, 20, 40, 0.92), rgba(22, 10, 26, 0.94));
+  border: 1px solid rgba(255, 138, 164, 0.36);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 40px 80px -40px rgba(0, 0, 0, 1),
+    0 0 60px -20px rgba(220, 60, 100, 0.45);
+  animation: trapPop 0.34s cubic-bezier(0.2, 1.3, 0.4, 1) both;
+}
+
+.trap-shot {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 18px 36px -24px rgba(0, 0, 0, 0.9);
+}
+
+.trap-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.trap-go,
+.trap-exit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 10px 16px;
+  border-radius: 14px;
+  font-size: 13.5px;
+  line-height: 1.4;
+  text-align: center;
+  transition: transform 0.18s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.trap-go {
+  flex: 1 1 210px;
+  color: #ffe8ef;
+  background: linear-gradient(135deg, rgba(198, 54, 88, 0.80), rgba(126, 22, 52, 0.82));
+  border: 1px solid rgba(255, 162, 186, 0.42);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.30), 0 12px 26px -18px rgba(220, 50, 90, 0.9);
+}
+
+.trap-exit {
+  flex: 0 0 84px;
+  font-weight: 600;
+  color: #ff7b7b;
+  border: 1px solid rgba(255, 84, 84, 0.85);
+  background: rgba(70, 8, 12, 0.55);
+  box-shadow: inset 0 0 18px rgba(255, 60, 60, 0.22);
+}
+
+.trap-go:hover,
+.trap-exit:hover { transform: translateY(-2px); }
+
+.trap-go:active,
+.trap-exit:active { transform: translateY(1px) scale(0.99); }
+
+/* 真正能关掉它的，是右上角这个看不见的点 */
+.trap-ghost {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  opacity: 0;
+  cursor: default;
+}
+
+@keyframes trapFade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes trapPop {
+  from { opacity: 0; transform: translateY(14px) scale(0.94); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trap-modal, .trap-card { animation: none; }
+}
+
+@media (max-width: 720px) {
+  .trap-card { width: 100%; }
+  .trap-go { flex: 1 1 100%; }
+  .trap-exit { flex: 1 1 100%; }
+}
