@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no,maximum-scale=1">
+<title>UNO</title>
+<style>
+:root{
+  --cw:54px; --ch:81px;
+  --red:#e33b3f; --yellow:#efc333; --green:#2fa45b; --blue:#2b78c9;
+  --pink:#d81b70; --teal:#0f8a95; --orange:#e8631a; --purple:#6a2c91;
+  --gold:#f5d76e;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{margin:0;height:100%;overflow:hidden;}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;
+  background:#050b08;color:#eef6f0;user-select:none;-webkit-user-select:none;
+}
+.screen{position:absolute;inset:0;display:none;flex-direction:column;}
+.screen.show{display:flex;}
+
+/* ================= 主页 ================= */
+#home{
+  overflow-y:auto;
+  background:radial-gradient(130% 90% at 50% 0%,#1d6b47 0%,#0f3d29 40%,#05100a 100%);
+  padding:calc(28px + env(safe-area-inset-top)) 20px calc(28px + env(safe-area-inset-bottom));
+}
+.home-head{text-align:center;margin:14px 0 30px;}
+.home-head h1{
+  margin:0;font-size:52px;font-weight:900;font-style:italic;letter-spacing:2px;line-height:1;
+  color:#fff;text-shadow:0 4px 0 #b31f25,0 8px 24px rgba(0,0,0,.6);
+  transform:rotate(-3deg);display:inline-block;
+}
+.home-head p{margin:14px 0 0;font-size:13px;color:#a9d8bb;letter-spacing:3px;}
+
+.mode-list{display:flex;flex-direction:column;gap:14px;max-width:460px;margin:0 auto;width:100%;}
+.mode{
+  position:relative;display:flex;align-items:center;gap:16px;
+  padding:18px 18px;border-radius:20px;border:1px solid rgba(255,255,255,.14);
+  text-align:left;overflow:hidden;transition:transform .15s;
+}
+.mode:active{transform:scale(.975);}
+.mode.classic{background:linear-gradient(120deg,#2b2b2b 0%,#8e1a1f 60%,#c0392b 100%);}
+.mode.mercy{background:linear-gradient(120deg,#1a0505 0%,#5c0d0d 55%,#a11212 100%);}
+.mode.flip{background:linear-gradient(120deg,#1c1033 0%,#4b2380 55%,#7b39c4 100%);}
+.mode::after{
+  content:"";position:absolute;right:-30px;top:-40px;width:150px;height:150px;
+  border-radius:50%;background:rgba(255,255,255,.07);
+}
+.mvis{position:relative;width:76px;height:70px;flex:0 0 auto;}
+.mvis .mc{
+  position:absolute;width:44px;height:66px;border-radius:7px;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:900;font-size:18px;box-shadow:0 4px 12px rgba(0,0,0,.5);
+  border:3px solid #fff;
+}
+.mvis .mc:first-child{left:0;top:2px;transform:rotate(-12deg);}
+.mvis .mc:last-child{left:26px;top:0;transform:rotate(9deg);}
+.mtxt{flex:1;min-width:0;position:relative;z-index:2;}
+.mtxt b{display:block;font-size:19px;font-weight:800;letter-spacing:.5px;color:#fff;}
+.mtxt span{display:block;font-size:11.5px;color:rgba(255,255,255,.72);margin-top:5px;line-height:1.5;}
+.mtxt .tag{
+  display:inline-block;font-size:10px;padding:2px 7px;border-radius:6px;
+  background:rgba(255,255,255,.18);color:#fff;margin-top:7px;letter-spacing:.5px;
+}
+
+/* ================= 游戏页 ================= */
+#game{
+  display:none;flex-direction:column;
+  position:relative;width:100%;max-width:540px;margin:0 auto;height:100dvh;overflow:hidden;
+  background:radial-gradient(120% 78% at 50% 26%,#1f6b47 0%,#12452e 46%,#06170f 100%);
+  padding-top:env(safe-area-inset-top);
+}
+#game.show{display:flex;}
+#game.flip-dark{background:radial-gradient(120% 78% at 50% 26%,#2a1440 0%,#160a24 46%,#05020a 100%);}
+
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:9px 14px 3px;flex:0 0 auto;gap:8px;}
+.brand{font-size:17px;font-weight:900;letter-spacing:1px;font-style:italic;color:#fff;flex:0 0 auto;}
+.brand span{font-size:10px;font-weight:600;font-style:normal;letter-spacing:1.5px;color:#a9d8bb;margin-left:5px;}
+.tbtn{font-size:11.5px;color:#cfe9da;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);padding:5px 11px;border-radius:999px;flex:0 0 auto;}
+
+.opps{display:flex;justify-content:space-between;gap:5px;padding:7px 9px 2px;flex:0 0 auto;position:relative;}
+.opp{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;padding:5px 3px 6px;border-radius:13px;border:1.5px solid transparent;transition:.25s;position:relative;}
+.opp.active{border-color:var(--gold);background:rgba(245,215,110,.13);box-shadow:0 0 16px rgba(245,215,110,.28);}
+.opp.dead{opacity:.35;filter:grayscale(1);}
+.opp .stack{display:flex;align-items:center;height:32px;}
+.opp .stack i{
+  display:block;width:22px;height:32px;border-radius:4px;flex:0 0 auto;position:relative;overflow:hidden;
+  background:linear-gradient(150deg,#3a3a3a,#0e0e0e);border:1px solid #555;
+}
+.opp .stack i::after{content:"";position:absolute;left:50%;top:50%;width:15px;height:23px;transform:translate(-50%,-50%) rotate(-22deg);background:#c62b32;border-radius:50%;opacity:.92}
+.opp .stack i+i{margin-left:-14px}
+.opp .nm{font-size:10px;color:#cfe9da;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;}
+.opp .cnt{font-size:13.5px;font-weight:800;color:#fff;line-height:1;}
+.opp .cnt small{font-size:8.5px;font-weight:500;color:#a9d8bb;margin-left:1px;}
+.opp .dead-tag{position:absolute;top:2px;right:2px;font-size:8px;background:#b31f25;color:#fff;padding:1px 4px;border-radius:4px;}
+.bubble{position:absolute;transform:translate(-50%,-100%);background:var(--gold);color:#3a2a00;font-weight:900;font-size:11px;padding:2px 8px;border-radius:999px;white-space:nowrap;box-shadow:0 3px 10px rgba(0,0,0,.4);pointer-events:none;z-index:30;animation:bub .25s ease;}
+@keyframes bub{from{opacity:0;transform:translate(-50%,-70%)}to{opacity:1;transform:translate(-50%,-100%)}}
+
+.table{flex:1 1 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-height:0;position:relative;}
+.table::before{content:"";position:absolute;left:50%;top:45%;width:245px;height:245px;transform:translate(-50%,-50%);border-radius:50%;border:1px dashed rgba(255,255,255,.10);pointer-events:none;}
+.table::after{content:"";position:absolute;left:50%;top:45%;width:178px;height:178px;transform:translate(-50%,-50%);border-radius:50%;border:1px dashed rgba(255,255,255,.07);pointer-events:none;}
+.piles{display:flex;align-items:center;gap:26px;position:relative;z-index:2;}
+.pile{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;}
+.pile em{font-style:normal;font-size:9.5px;color:#9fd0b3;letter-spacing:1px;}
+.deck .card{transform:rotate(-4deg)}
+.deck b{position:absolute;top:1px;right:1px;font-size:9px;font-weight:900;color:#fff;background:rgba(0,0,0,.62);padding:1px 5px;border-radius:6px;z-index:6;pointer-events:none;line-height:1.3}
+.disc{min-width:var(--cw);height:96px;display:flex;align-items:center;justify-content:center;}
+.disc .card{width:64px;height:96px}
+.statusline{display:flex;align-items:center;gap:7px;font-size:11px;color:#c6e5d3;background:rgba(0,0,0,.24);padding:5px 12px;border-radius:999px;position:relative;z-index:2;max-width:82%;text-align:center;line-height:1.35;}
+.dot{width:10px;height:10px;border-radius:50%;box-shadow:0 0 8px currentColor;flex:0 0 auto;}
+
+/* ---------- 卡牌 ---------- */
+.card{
+  position:relative;flex:0 0 auto;width:var(--cw);height:var(--ch);
+  border-radius:9px;background:#fff;padding:3px;
+  box-shadow:0 2px 7px rgba(0,0,0,.38);
+  transition:transform .16s ease,box-shadow .16s ease;
+}
+.card .body{position:relative;width:100%;height:100%;border-radius:6px;background:var(--c);overflow:hidden;display:flex;align-items:center;justify-content:center;}
+.card .oval{position:absolute;left:50%;top:50%;width:58%;height:88%;transform:translate(-50%,-50%) rotate(-22deg);background:#fff;border-radius:50%;}
+.card .num{position:relative;z-index:2;font-weight:900;line-height:1;color:var(--c);
+  font-family:"Arial Black","Arial Bold",Impact,-apple-system,sans-serif;
+  letter-spacing:-.5px;}
+.card .cor{position:absolute;z-index:2;color:#fff;font-weight:800;line-height:1;font-size:calc(var(--ch)*.155);text-shadow:0 1px 2px rgba(0,0,0,.45);}
+.card .cor.tl{left:5px;top:4px}
+.card .cor.br{right:5px;bottom:4px;transform:rotate(180deg)}
+
+/* 亮面颜色 */
+.card.red{--c:var(--red)} .card.yellow{--c:var(--yellow);--cn:#c99a00} .card.green{--c:var(--green)} .card.blue{--c:var(--blue)}
+.card .num{color:var(--cn,var(--c))}
+/* 暗面颜色 */
+.card.pink{--c:var(--pink)} .card.teal{--c:var(--teal)} .card.orange{--c:var(--orange)} .card.purple{--c:var(--purple)}
+
+/* 暗面：黑框 + 深底 + 黑椭圆 + 白字 */
+.card.dark{background:#0c0c0c;padding:3px;}
+.card.dark .oval{background:rgba(8,8,8,.86);}
+.card.dark .num{color:#fff;text-shadow:none;}
+.card.dark .cor{color:#fff;}
+
+/* 万能牌 */
+.card.wild .body{background:conic-gradient(from 45deg,#e33b3f,#efc333,#2fa45b,#2b78c9,#e33b3f);}
+.card.wild .oval{background:#0a0a0a;width:50%;height:78%;}
+.card.wild .num{color:#fff;}
+.card.dark.wild .body{background:conic-gradient(from 45deg,#d81b70,#e8631a,#0f8a95,#6a2c91,#d81b70);}
+
+/* 牌背 */
+.card.back{background:#121212;padding:3px}
+.card.back .body{background:linear-gradient(150deg,#2d2d2d,#0b0b0b);}
+.card.back .body::before{content:"";position:absolute;left:50%;top:50%;width:80%;height:118%;transform:translate(-50%,-50%) rotate(-24deg);background:#c62b32;border-radius:50%;}
+.card.back .lbl{position:relative;z-index:2;font-weight:900;font-style:italic;color:#fff;font-size:calc(var(--ch)*.19);letter-spacing:.5px;}
+.card.back.mercy .body::before{background:#7a0d0d}
+.card.back.flip .body::before{background:#5a2a94}
+
+@keyframes pop{0%{transform:scale(.55) rotate(-16deg);opacity:.15}100%{transform:scale(1) rotate(0);opacity:1}}
+.card.pop{animation:pop .34s cubic-bezier(.2,1.35,.5,1)}
+
+/* ---------- 手牌 ---------- */
+.handarea{flex:0 0 auto;padding-bottom:calc(14px + env(safe-area-inset-bottom));}
+.handtop{display:flex;justify-content:flex-end;align-items:center;gap:7px;padding:0 14px 1px;height:30px;}
+.uno{font-size:12.5px;font-weight:900;font-style:italic;color:#fff;letter-spacing:1px;background:linear-gradient(180deg,#e33b3f,#b31f25);border:none;border-radius:999px;padding:6px 15px;box-shadow:0 3px 10px rgba(227,59,63,.45);opacity:0;pointer-events:none;transform:scale(.85);transition:.2s;}
+.uno.pulse{opacity:1;pointer-events:auto;transform:scale(1);animation:pulse 1s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 3px 10px rgba(227,59,63,.45)}50%{box-shadow:0 3px 22px rgba(227,59,63,.95);transform:scale(1.06)}}
+.pass{font-size:12px;color:#cfe9da;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:6px 13px;display:none;}
+.pass.show{display:block}
+.hand{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;min-height:calc(var(--ch) + 28px);
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 10px,#000 calc(100% - 16px),transparent 100%);
+  mask-image:linear-gradient(90deg,transparent 0,#000 10px,#000 calc(100% - 16px),transparent 100%);}
+.hand::-webkit-scrollbar{display:none}
+.handinner{display:flex;gap:6px;padding:14px 16px 12px;width:max-content;margin:0 auto;}
+.handinner .card{cursor:pointer}
+.handinner .card.playable{transform:translateY(-11px);box-shadow:0 8px 16px rgba(0,0,0,.4),0 0 0 2px var(--gold);}
+.handinner .card.dim{filter:brightness(.78) saturate(.88)}
+
+.toast{position:absolute;left:50%;bottom:36%;transform:translate(-50%,6px);background:rgba(8,20,14,.94);color:#fff;font-size:12.5px;padding:8px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.14);opacity:0;transition:.22s;pointer-events:none;z-index:40;max-width:82%;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.5);line-height:1.4;}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* 浮层通用 */
+.layer{position:absolute;inset:0;background:rgba(4,12,8,.82);display:none;align-items:center;justify-content:center;z-index:60;backdrop-filter:blur(3px);padding:20px;}
+.layer.show{display:flex}
+.panel{background:#123322;border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:20px 22px;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.6);max-width:340px;width:100%;max-height:78vh;overflow-y:auto;}
+.panel h3{margin:0 0 12px;font-size:16px;color:#fff;}
+.panel p{margin:0 0 14px;font-size:12.5px;color:#b8dcc6;line-height:1.65;text-align:left;}
+.colors{display:grid;grid-template-columns:repeat(2,66px);gap:11px;justify-content:center;}
+.colors button{width:66px;height:66px;border-radius:16px;border:3px solid rgba(255,255,255,.85);box-shadow:0 6px 16px rgba(0,0,0,.4);}
+.colors button[data-c="red"]{background:var(--red)}
+.colors button[data-c="yellow"]{background:var(--yellow)}
+.colors button[data-c="green"]{background:var(--green)}
+.colors button[data-c="blue"]{background:var(--blue)}
+.colors button[data-c="pink"]{background:var(--pink)}
+.colors button[data-c="teal"]{background:var(--teal)}
+.colors button[data-c="orange"]{background:var(--orange)}
+.colors button[data-c="purple"]{background:var(--purple)}
+.colors button:active{transform:scale(.93)}
+
+/* 交换目标选择 */
+.targets{display:flex;flex-direction:column;gap:9px;}
+.targets button{
+  display:flex;align-items:center;justify-content:space-between;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);
+  border-radius:13px;padding:12px 15px;color:#fff;font-size:14px;
+}
+.targets button span{font-size:11.5px;color:#a9d8bb;}
+.targets button:active{background:rgba(255,255,255,.16)}
+
+.over{position:absolute;inset:0;background:rgba(3,10,7,.85);display:none;align-items:center;justify-content:center;z-index:70;backdrop-filter:blur(4px);padding:20px;}
+.over.show{display:flex}
+.overbox{text-align:center;padding:30px 30px 26px;border-radius:24px;background:linear-gradient(160deg,#17452e,#0b2016);border:1px solid rgba(255,255,255,.14);box-shadow:0 20px 60px rgba(0,0,0,.65);max-width:330px;width:100%;}
+.overbox h2{margin:0 0 8px;font-size:26px;font-weight:900;font-style:italic;letter-spacing:1px}
+.overbox p{margin:0 0 18px;font-size:12.5px;color:#b8dcc6;line-height:1.6}
+.overbox button{background:linear-gradient(180deg,#2fa45b,#1d7a41);color:#fff;border:none;border-radius:999px;padding:11px 32px;font-size:14.5px;font-weight:700;box-shadow:0 6px 18px rgba(47,164,91,.45);margin:0 4px;}
+.overbox button.gray{background:linear-gradient(180deg,#4a4a4a,#2c2c2c);box-shadow:none}
+</style>
+</head>
+<body>
+
+<!-- ================= 主页 ================= -->
+<div id="home" class="screen show">
+  <div class="home-head">
+    <h1>UNO</h1>
+    <p>选择玩法</p>
+  </div>
+  <div class="mode-list">
+    <button class="mode classic" data-mode="classic">
+      <div class="mvis">
+        <div class="mc" style="background:#e33b3f">7</div>
+        <div class="mc" style="background:#efc333;color:#8a6a00">+2</div>
+      </div>
+      <div class="mtxt">
+        <b>经典版</b>
+        <span>108 张标准牌，+2 / +4 可以叠加顶回去</span>
+        <i class="tag">经典规则</i>
+      </div>
+    </button>
+
+    <button class="mode mercy" data-mode="mercy">
+      <div class="mvis">
+        <div class="mc" style="background:#111;color:#fff">+10</div>
+        <div class="mc" style="background:#7a0d0d;color:#fff">+6</div>
+      </div>
+      <div class="mtxt">
+        <b>绝不留情</b>
+        <span>手牌满 25 张直接淘汰，+6 / +10 往死里砸</span>
+        <i class="tag">No Mercy</i>
+      </div>
+    </button>
+
+    <button class="mode flip" data-mode="flip">
+      <div class="mvis">
+        <div class="mc" style="background:#5a2a94;color:#fff">⟲</div>
+        <div class="mc" style="background:#0f8a95;color:#fff">+5</div>
+      </div>
+      <div class="mtxt">
+        <b>UNO FLIP</b>
+        <span>双面牌，翻到暗面惩罚翻倍，打到 500 分</span>
+        <i class="tag">Light / Dark</i>
+      </div>
+    </button>
+  </div>
+</div>
+
+<!-- ================= 游戏页 ================= -->
+<div id="game">
+  <div class="topbar">
+    <button class="tbtn back" id="backBtn">← 主页</button>
+    <div class="brand" id="modeName">UNO<span>对战</span></div>
+    <button class="tbtn" id="restartBtn">重开</button>
+  </div>
+
+  <div class="opps" id="opps"></div>
+
+  <div class="table">
+    <div class="piles">
+      <div class="pile deck" id="deckPile">
+        <div class="card back" id="deckBack"><div class="body"><span class="lbl">UNO</span></div></div>
+        <b id="deckCount">0</b>
+        <em>抽牌</em>
+      </div>
+      <div class="pile">
+        <div class="disc" id="discPile"></div>
+        <em id="sideLabel">弃牌堆</em>
+      </div>
+    </div>
+    <div class="statusline">
+      <span class="dot" id="curDot"></span>
+      <span id="statusText">轮到你出牌</span>
+    </div>
+  </div>
+
+  <div class="handarea">
+    <div class="handtop">
+      <button class="uno" id="unoBtn">UNO!</button>
+      <button class="pass" id="passBtn">过牌</button>
+    </div>
+    <div class="hand" id="hand"><div class="handinner" id="handInner"></div></div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <div class="layer" id="pickerLayer">
+    <div class="panel">
+      <h3>选一个颜色</h3>
+      <div class="colors" id="colorBox"></div>
+    </div>
+  </div>
+
+  <div class="layer" id="swapLayer">
+    <div class="panel">
+      <h3>和谁换手牌？</h3>
+      <p style="text-align:center;margin-bottom:14px">打出 7 必须交换手牌</p>
+      <div class="targets" id="targetBox"></div>
+    </div>
+  </div>
+
+  <div class="over" id="over">
+    <div class="overbox">
+      <h2 id="overTitle">你赢了！</h2>
+      <p id="overText"></p>
+      <button id="againBtn">再来一局</button>
+      <button class="gray" id="homeBtn">回主页</button>
+    </div>
+  </div>
+</div>
+
+<script>
+"use strict";
+const COLORS = ['red','yellow','green','blue'];
+const DCOLORS = ['pink','teal','orange','purple'];
+const CHEX = {red:'#e33b3f',yellow:'#efc333',green:'#2fa45b',blue:'#2b78c9',
+              pink:'#d81b70',teal:'#0f8a95',orange:'#e8631a',purple:'#6a2c91'};
+const CNAME = {red:'红',yellow:'黄',green:'绿',blue:'蓝',pink:'粉',teal:'青',orange:'橙',purple:'紫'};
+const ICON = {
+  skip:'⊘', reverse:'⇄', draw1:'+1', draw2:'+2', draw4:'+4', draw5:'+5',
+  skipall:'⊘⊘', flip:'⟲', wild:'W', wild2:'+2', wild4:'+4', wild6:'+6',
+  wild10:'+10', wildrev4:'⇄4', roulette:'◎', wildcolor:'★'
+};
+const VNAME = {
+  skip:'跳过', reverse:'反转', draw1:'+1', draw2:'+2', draw4:'+4', draw5:'+5',
+  skipall:'跳过所有人', flip:'翻转', wild:'万能牌', wild2:'万能+2', wild4:'万能+4',
+  wild6:'万能+6', wild10:'万能+10', wildrev4:'万能反转+4', roulette:'颜色轮盘', wildcolor:'万能抽色'
+};
+const DRAWVAL = {draw2:2, draw4:4, draw1:1, draw5:5, wild4:4, wild2:2, wild6:6, wild10:10, wildrev4:4};
+const NAMES = ['你','小蓝','小绿','小黄'];
+const $ = id => document.getElementById(id);
+const mod = (n,m) => ((n%m)+m)%m;
+
+let S = null;
+let toastTimer = null;
+let totalScore = [0,0,0,0];
+
+/* ================= 牌组构建 ================= */
+function mk(c,v){ return {l:{c:c,v:v}, d:{c:c,v:v}}; }
+
+function deckClassic(){
+  const d = [];
+  for (const c of COLORS){
+    d.push(mk(c,'0'));
+    for (let n=1;n<=9;n++){ d.push(mk(c,String(n))); d.push(mk(c,String(n))); }
+    for (const t of ['skip','reverse','draw2']){ d.push(mk(c,t)); d.push(mk(c,t)); }
+  }
+  for (let i=0;i<4;i++){ d.push(mk('wild','wild')); d.push(mk('wild','wild4')); }
+  return d;
+}
+
+function deckMercy(){
+  const d = [];
+  for (const c of COLORS){
+    d.push(mk(c,'0'));
+    for (let n=1;n<=9;n++){ d.push(mk(c,String(n))); d.push(mk(c,String(n))); }
+    for (const t of ['skip','reverse','skipall','draw2','draw4']){
+      d.push(mk(c,t)); d.push(mk(c,t));
+    }
+  }
+  for (let i=0;i<4;i++){
+    d.push(mk('wild','wildrev4'));
+    d.push(mk('wild','wild6'));
+    d.push(mk('wild','wild10'));
+    d.push(mk('wild','roulette'));
+  }
+  return d;
+}
+
+function deckFlip(){
+  const L = [], D = [];
+  for (const c of COLORS){
+    L.push({c:c,v:'0'});
+    for (let n=1;n<=9;n++){ L.push({c:c,v:String(n)}); L.push({c:c,v:String(n)}); }
+    for (const t of ['draw1','reverse','skip']){ L.push({c:c,v:t}); L.push({c:c,v:t}); }
+  }
+  for (let i=0;i<4;i++){ L.push({c:'wild',v:'wild'}); L.push({c:'wild',v:'wild2'}); }
+
+  for (const c of DCOLORS){
+    D.push({c:c,v:'0'});
+    for (let n=1;n<=9;n++){ D.push({c:c,v:String(n)}); D.push({c:c,v:String(n)}); }
+    for (const t of ['draw5','reverse','skipall']){ D.push({c:c,v:t}); D.push({c:c,v:t}); }
+  }
+  for (let i=0;i<4;i++){ D.push({c:'wild',v:'wild'}); D.push({c:'wild',v:'wildcolor'}); }
+
+  shuffle(L); shuffle(D);
+  const deck = [];
+  const n = Math.min(L.length, D.length);
+  for (let i=0;i<n;i++) deck.push({l:L[i], d:D[i]});
+
+  // 8 张双面 Flip 牌
+  for (let i=0;i<8;i++){
+    deck.push({
+      l:{c:COLORS[i%4], v:'flip'},
+      d:{c:DCOLORS[(i+2)%4], v:'flip'}
+    });
+  }
+  return deck;
+}
+
+function shuffle(a){
+  for (let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); const t=a[i]; a[i]=a[j]; a[j]=t; }
+  return a;
+}
+
+/* ================= 初始化 ================= */
+function showScreen(name){
+  document.querySelectorAll('.screen').forEach(e=>e.classList.remove('show'));
+  $('game').classList.remove('show');
+  if (name === 'home') $('home').classList.add('show');
+  else $('game').classList.add('show');
+}
+
+function startGame(mode){
+  const deck = mode === 'classic' ? deckClassic() : (mode === 'mercy' ? deckMercy() : deckFlip());
+  S = {
+    mode: mode,
+    deck: shuffle(deck),
+    discard: [],
+    hands: [[],[],[],[]],
+    alive: [true,true,true,true],
+    dir: 1,
+    turn: 0,
+    currentColor: 'red',
+    side: 'light',
+    playing: false,
+    over: false,
+    awaitingPass: false,
+    pendingIdx: -1,
+    unoSaid: false,
+    unoTimer: null,
+    lastPlayedAt: 0,
+    unoBubble: -1,
+    pending: {count:0, type:null, min:0},
+    mustStack: false,
+    awaitSwap: false
+  };
+  clearTimeout(S.unoTimer);
+  for (let i=0;i<4;i++) for (let k=0;k<7;k++) S.hands[i].push(S.deck.pop());
+
+  let guard = 0;
+  while (guard++ < 400){
+    const c = S.deck.pop();
+    if (!c) break;
+    const f = faceOf(c);
+    if (/^\d$/.test(f.v)){ S.discard.push(c); S.currentColor = f.c; break; }
+    S.deck.unshift(c);
+  }
+
+  $('modeName').innerHTML = (mode==='classic'?'经典':(mode==='mercy'?'绝不留情':'UNO FLIP')) + '<span>对战</span>';
+  $('deckBack').className = 'card back' + (mode==='mercy'?' mercy':(mode==='flip'?' flip':''));
+  $('pickerLayer').classList.remove('show');
+  $('swapLayer').classList.remove('show');
+  $('over').classList.remove('show');
+  showScreen('game');
+  render(true);
+}
+
+function faceOf(card){ return S.side === 'dark' ? card.d : card.l; }
+function topCard(){ return S.discard[S.discard.length-1]; }
+function topFace(){ const t = topCard(); return t ? faceOf(t) : null; }
+
+/* ================= 玩家顺序 ================= */
+function aliveCount(){ return S.alive.filter(Boolean).length; }
+function step(i, n){
+  let k = i;
+  for (let x=0;x<n;x++){
+    let guard = 0;
+    do { k = mod(k + S.dir, 4); guard++; } while (!S.alive[k] && guard < 8);
+  }
+  return k;
+}
+
+/* ================= 抽牌 ================= */
+function drawOne(){
+  if (S.deck.length === 0){
+    if (S.discard.length > 1){
+      const top = S.discard.pop();
+      S.deck = shuffle(S.discard.slice());
+      S.discard = [top];
+      toast('牌堆用尽，弃牌重新洗入');
+    } else return null;
+  }
+  return S.deck.pop();
+}
+
+function drawCards(idx, n){
+  const got = [];
+  for (let k=0;k<n;k++){
+    const c = drawOne();
+    if (!c) break;
+    S.hands[idx].push(c);
+    got.push(c);
+    if (S.mode === 'mercy' && S.hands[idx].length >= 25) break;
+  }
+  if (idx === 0 && S.hands[0].length > 1) S.unoSaid = false;
+  return got;
+}
+
+/* ================= 出牌判定 ================= */
+function canPlay(card, pi){
+  if (!card || S.over) return false;
+  const f = faceOf(card);
+  if (f.c === 'wild'){
+    if (f.v === 'wildcolor'){
+      return !S.hands[pi].some(c => c !== card && faceOf(c).c === S.currentColor);
+    }
+    return true;
+  }
+  if (f.c === S.currentColor) return true;
+  const t = topFace();
+  if (!t || t.c === 'wild') return false;
+  return f.v === t.v;
+}
+
+function canStackCard(card, pi){
+  if (!card || S.pending.count === 0) return false;
+  if (S.mode === 'flip') return false;
+  const f = faceOf(card);
+  const v = DRAWVAL[f.v];
+  if (!v) return false;
+  if (S.mode === 'mercy') return v >= S.pending.min;
+  if (S.pending.type === 'draw2') return f.v === 'draw2' || f.v === 'wild4';
+  if (S.pending.type === 'wild4') return f.v === 'wild4';
+  return false;
+}
+
+/* ================= 出牌 ================= */
+function doPlay(pi, ci, chosenColor, swapTarget){
+  if (S.over) return;
+  const card = S.hands[pi].splice(ci, 1)[0];
+  if (!card) return;
+  S.awaitingPass = false;
+  S.pendingIdx = -1;
+  S.discard.push(card);
+  const f = faceOf(card);
+  S.currentColor = (f.c === 'wild') ? (chosenColor || aiPickColor(pi)) : f.c;
+  S.lastPlayedAt = Date.now();
+  S.playing = true;
+  render();
+
+  if (S.hands[pi].length === 1){
+    if (pi === 0){ if (!S.unoSaid) startUnoWindow(); }
+    else {
+      S.unoBubble = pi;
+      setTimeout(()=>{ S.unoBubble = -1; render(); }, 1500);
+    }
+  } else if (pi === 0){ S.unoSaid = false; }
+
+  setTimeout(()=> afterPlay(pi, card, swapTarget), 220);
+}
+
+function afterPlay(pi, card, swapTarget){
+  if (S.over) return;
+
+  if (S.mode === 'mercy' && S.hands[pi].length >= 25){ eliminate(pi); return; }
+  if (S.hands[pi].length === 0){ finish(pi); return; }
+
+  const f = faceOf(card);
+  const v = f.v;
+
+  /* --- 万能抽色（Flip 暗面）--- */
+  if (v === 'wildcolor'){
+    const target = step(pi, 1);
+    S.turn = target;
+    S.playing = false;
+    render();
+    setTimeout(()=> resolveWildColor(target), 260);
+    return;
+  }
+
+  /* --- No Mercy：万能反转 +4 先反转方向 --- */
+  if (S.mode === 'mercy' && v === 'wildrev4') S.dir *= -1;
+
+  /* --- No Mercy：颜色轮盘（下家选色后翻到该色为止）--- */
+  if (S.mode === 'mercy' && v === 'roulette'){
+    const target = step(pi, 1);
+    S.turn = target;
+    S.playing = false;
+    render();
+    setTimeout(()=>{
+      if (target === 0){
+        toast('颜色轮盘：由你来选颜色');
+        openPicker(col => resolveRoulette(target, col));
+      } else {
+        resolveRoulette(target, aiPickColor(target));
+      }
+    }, 300);
+    return;
+  }
+
+  /* --- 罚牌叠加链 --- */
+  if (S.mode !== 'flip' && DRAWVAL[v] && (v === 'draw2' || v === 'draw4' || v === 'wild4' || v === 'wild6' || v === 'wild10' || v === 'wildrev4')){
+    S.pending.count += DRAWVAL[v];
+    S.pending.type = v;
+    S.pending.min = DRAWVAL[v];
+    S.turn = step(pi, 1);
+    S.playing = false;
+    render();
+    enterTurn(S.turn);
+    return;
+  }
+
+  /* --- Flip 的 +1 / +5：直接罚 --- */
+  if (S.mode === 'flip' && (v === 'draw1' || v === 'draw5')){
+    const target = step(pi, 1);
+    const n = v === 'draw1' ? 1 : 5;
+    drawCards(target, n);
+    if (S.over) return;
+    toast((target === 0 ? '你' : NAMES[target]) + ' 摸 ' + n + ' 张');
+    const next = step(pi, 2);
+    S.turn = next;
+    S.playing = false;
+    render();
+    enterTurn(next);
+    return;
+  }
+
+  /* --- 翻转 --- */
+  if (v === 'flip'){
+    S.side = S.side === 'light' ? 'dark' : 'light';
+    const next = step(pi, 1);
+    S.turn = next;
+    S.playing = false;
+    render();
+    toast('翻面！现在是' + (S.side === 'dark' ? '暗面' : '亮面'));
+    enterTurn(next);
+    return;
+  }
+
+  /* --- 跳过所有人 --- */
+  if (v === 'skipall'){
+    S.turn = pi;
+    S.playing = false;
+    render();
+    if (pi !== 0) toast(NAMES[pi] + ' 打出跳过所有人');
+    enterTurn(pi);
+    return;
+  }
+
+  /* --- 7 换牌 / 0 传球（No Mercy）--- */
+  if (S.mode === 'mercy' && v === '7'){
+    const target = (swapTarget !== undefined && swapTarget !== null) ? swapTarget : pickSwapTargetAI(pi);
+    if (target >= 0 && target !== pi && S.alive[target]){
+      swapHands(pi, target);
+      toast(NAMES[pi] + ' 和 ' + NAMES[target] + ' 交换了手牌');
+    }
+  }
+  if (S.mode === 'mercy' && v === '0'){
+    const snapshot = S.hands.map(h=>h.slice());
+    for (let i=0;i<4;i++){
+      const j = step(i, 1);
+      if (S.alive[i] && S.alive[j] && i !== j) S.hands[j] = snapshot[i];
+    }
+    toast('0 传球：所有人把牌传给了下一位');
+    for (let i=0;i<4;i++){
+      if (S.alive[i] && S.hands[i].length >= 25){ eliminate(i); return; }
+    }
+  }
+
+  /* --- 常规推进 --- */
+  let skipNext = false;
+  if (f.c !== 'wild'){
+    if (v === 'reverse'){
+      S.dir *= -1;
+      if (aliveCount() === 2) skipNext = true;
+    } else if (v === 'skip'){
+      skipNext = true;
+    }
+  }
+
+  let next = step(pi, 1);
+  if (skipNext) next = step(next, 1);
+
+  S.turn = next;
+  S.playing = false;
+  render();
+
+  if (next === 0 && !S.over && S.mode !== 'mercy' && !S.hands[0].some(c=>canPlay(c,0))){
+    toast('没有可出的牌，点牌堆抽一张');
+  }
+  enterTurn(next);
+}
+
+function resolveRoulette(target, col){
+  if (S.over) return;
+  S.currentColor = col;
+  let n = 0, guard = 0;
+  while (guard++ < 200){
+    const c = drawOne();
+    if (!c) break;
+    S.hands[target].push(c);
+    n++;
+    const f = faceOf(c);
+    if (f.c !== 'wild' && f.c === col) break;
+  }
+  if (target === 0 && S.hands[0].length > 1) S.unoSaid = false;
+  if (S.mode === 'mercy' && S.hands[target].length >= 25){ eliminate(target); return; }
+  toast((target === 0 ? '你' : NAMES[target]) + ' 翻了 ' + n + ' 张才见到' + CNAME[col] + '色');
+  const next = step(target, 1);
+  S.turn = next;
+  S.playing = false;
+  render();
+  enterTurn(next);
+}
+
+function resolveWildColor(target){
+  if (S.over) return;
+  const col = S.currentColor;
+  let n = 0, guard = 0;
+  while (guard++ < 200){
+    const c = drawOne();
+    if (!c) break;
+    S.hands[target].push(c);
+    n++;
+    const f = faceOf(c);
+    if (f.c !== 'wild' && f.c === col) break;
+  }
+  if (target === 0 && S.hands[0].length > 1) S.unoSaid = false;
+  if (S.mode === 'mercy' && S.hands[target].length >= 25){ eliminate(target); return; }
+  toast((target === 0 ? '你' : NAMES[target]) + ' 抽了 ' + n + ' 张才抽到' + CNAME[col] + '色');
+  const next = step(target, 1);
+  S.turn = next;
+  S.playing = false;
+  render();
+  enterTurn(next);
+}
+
+/* ================= 淘汰与胜负 ================= */
+function eliminate(pi){
+  if (!S.alive[pi]) return;
+  S.alive[pi] = false;
+  S.hands[pi] = [];
+  toast(NAMES[pi] + ' 手牌满 25 张，出局！');
+  render();
+  const alive = [];
+  for (let i=0;i<4;i++) if (S.alive[i]) alive.push(i);
+  if (alive.length <= 1){ finish(alive.length ? alive[0] : -1); return; }
+  const next = step(pi, 1);
+  S.turn = next;
+  S.playing = false;
+  render();
+  setTimeout(()=> enterTurn(next), 700);
+}
+
+function finish(pi){
+  S.over = true;
+  S.playing = false;
+  clearTimeout(S.unoTimer);
+  $('unoBtn').classList.remove('pulse');
+  render();
+
+  const win = pi === 0;
+  if (S.mode === 'flip' && pi >= 0){
+    let pts = 0;
+    for (let i=0;i<4;i++){ if (i !== pi) pts += scoreHand(i); }
+    totalScore[pi] += pts;
+    $('overTitle').textContent = win ? '你赢下这一局！' : NAMES[pi] + ' 赢了这局';
+    $('overText').textContent = '本局 +' + pts + ' 分 · 累计 ' + totalScore[pi] + '/500';
+  } else {
+    $('overTitle').textContent = win ? '你赢了！' : (pi < 0 ? '平局' : NAMES[pi] + ' 赢了');
+    $('overText').textContent = win ? '最后一张牌出完，漂亮。' : '这局没顶住，再来一把。';
+  }
+  $('overTitle').style.color = win ? '#f5d76e' : '#ff9a94';
+  setTimeout(()=> $('over').classList.add('show'), 420);
+}
+
+function scoreHand(pi){
+  return S.hands[pi].reduce((sum,c)=>{
+    const f = faceOf(c);
+    if (/^\d$/.test(f.v)) return sum + Number(f.v);
+    if (f.c === 'wild') return sum + 50;
+    return sum + 20;
+  }, 0);
+}
+
+/* ================= 选择颜色 ================= */
+function openPicker(cb){
+  const box = $('colorBox');
+  box.innerHTML = '';
+  const cols = S.side === 'dark' ? DCOLORS : COLORS;
+  cols.forEach(c=>{
+    const b = document.createElement('button');
+    b.dataset.c = c;
+    b.addEventListener('click', ()=>{
+      $('pickerLayer').classList.remove('show');
+      cb(c);
+    });
+    box.appendChild(b);
+  });
+  $('pickerLayer').classList.add('show');
+}
+
+/* ================= 交换手牌 ================= */
+function swapHands(a, b){
+  const t = S.hands[a];
+  S.hands[a] = S.hands[b];
+  S.hands[b] = t;
+  if (S.mode === 'mercy'){
+    if (S.hands[a].length >= 25){ eliminate(a); return; }
+    if (S.hands[b].length >= 25){ eliminate(b); return; }
+  }
+}
+
+function pickSwapTargetAI(pi){
+  let best = -1, bestN = 99;
+  for (let i=0;i<4;i++){
+    if (i === pi || !S.alive[i]) continue;
+    if (S.hands[i].length < bestN){ bestN = S.hands[i].length; best = i; }
+  }
+  return best;
+}
+
+/* ================= 人类操作 ================= */
+function humanPlay(idx){
+  if (S.over || S.playing || S.turn !== 0 || !S.alive[0]) return;
+  if (S.awaitSwap){ toast('先选择交换手牌的对手'); return; }
+  if (S.awaitingPass && idx !== S.pendingIdx){ toast('本回合只能出刚抽到的那张'); return; }
+
+  const card = S.hands[0][idx];
+  if (!card) return;
+  const f = faceOf(card);
+
+  if (S.mustStack && !canStackCard(card, 0)){ toast('被罚中：只能出更大的罚牌顶回去'); return; }
+  if (!canPlay(card, 0)){ toast('这张牌出不了'); return; }
+
+  if (f.c === 'wild'){
+    // 颜色轮盘由下家选色，出牌者不选
+    if (S.mode === 'mercy' && f.v === 'roulette'){ doPlay(0, idx, null); return; }
+    openPicker(col=> doPlay(0, idx, col));
+    return;
+  }
+  if (S.mode === 'mercy' && f.v === '7'){
+    chooseSwapTarget(target=> doPlay(0, idx, null, target));
+    return;
+  }
+  doPlay(0, idx, null);
+}
+
+function chooseSwapTarget(cb){
+  const box = $('targetBox');
+  box.innerHTML = '';
+  const list = [];
+  for (let i=1;i<4;i++) if (S.alive[i]) list.push(i);
+
+  if (list.length === 0){ cb(-1); return; }
+  if (list.length === 1){ cb(list[0]); return; }
+
+  list.forEach(i=>{
+    const b = document.createElement('button');
+    b.innerHTML = '<b>' + NAMES[i] + '</b><span>' + S.hands[i].length + ' 张牌</span>';
+    b.addEventListener('click', ()=>{
+      $('swapLayer').classList.remove('show');
+      cb(i);
+    });
+    box.appendChild(b);
+  });
+  $('swapLayer').classList.add('show');
+}
+
+function humanDraw(){
+  if (S.over || S.playing || S.turn !== 0 || S.awaitingPass || !S.alive[0]) return;
+  if (S.mustStack){ toast('被罚中：出更大的罚牌，或点"摸 N 张"认罚'); return; }
+
+  if (S.mode === 'mercy'){
+    let got = 0, guard = 0, card = null;
+    while (guard++ < 200){
+      const c = drawOne();
+      if (!c) break;
+      S.hands[0].push(c); got++;
+      if (canPlay(c, 0)){ card = c; break; }
+      if (S.hands[0].length >= 25) break;
+    }
+    if (S.hands[0].length > 1) S.unoSaid = false;
+    render();
+    if (S.hands[0].length >= 25){ eliminate(0); return; }
+    if (!card){ toast('抽了 ' + got + ' 张仍无牌可出，跳过'); finishTurnPlain(0); return; }
+    toast('抽了 ' + got + ' 张，' + cardLabel(card) + ' 可以出');
+    S.pendingIdx = S.hands[0].indexOf(card);
+    S.awaitingPass = true;
+    render();
+    return;
+  }
+
+  const c = drawOne();
+  if (!c){ toast('牌堆空了，跳过本轮'); finishTurnPlain(0); return; }
+  S.hands[0].push(c);
+  S.pendingIdx = S.hands[0].length - 1;
+  if (S.hands[0].length > 1) S.unoSaid = false;
+  render();
+  if (canPlay(c, 0)){
+    S.awaitingPass = true;
+    toast('抽到 ' + cardLabel(c) + '，可以打出或过牌');
+    render();
+  } else {
+    toast('抽到 ' + cardLabel(c) + '，不能出');
+    S.playing = true;
+    render();
+    setTimeout(()=>{ S.playing = false; finishTurnPlain(0); }, 460);
+  }
+}
+
+function finishTurnPlain(pi){
+  if (S.over) return;
+  const next = step(pi, 1);
+  S.awaitingPass = false;
+  S.pendingIdx = -1;
+  S.playing = false;
+  S.turn = next;
+  render();
+  enterTurn(next);
+}
+
+/* ================= UNO ================= */
+function startUnoWindow(){
+  $('unoBtn').classList.add('pulse');
+  clearTimeout(S.unoTimer);
+  S.unoTimer = setTimeout(()=>{
+    $('unoBtn').classList.remove('pulse');
+    if (!S.over && !S.unoSaid && S.hands[0].length === 1){
+      drawCards(0, 2);
+      toast('没喊 UNO！罚摸 2 张');
+      render();
+    }
+  }, 2600);
+}
+$('unoBtn').addEventListener('click', ()=>{
+  if (!S || S.over) return;
+  S.unoSaid = true;
+  clearTimeout(S.unoTimer);
+  $('unoBtn').classList.remove('pulse');
+  toast('UNO！');
+});
+
+/* ================= 回合调度 ================= */
+function enterTurn(pi){
+  if (S.over) return;
+  if (!S.alive[pi]){ const nx = step(pi, 1); S.turn = nx; enterTurn(nx); return; }
+  S.turn = pi;
+
+  if (S.pending.count > 0){
+    const canStackAny = S.hands[pi].some(c => canStackCard(c, pi));
+    if (!canStackAny){
+      S.mustStack = false;
+      S.playing = true;
+      render();
+      setTimeout(()=>{ if (!S.over && S.turn === pi && S.pending.count > 0) acceptPenalty(pi); }, 430);
+      return;
+    }
+    S.mustStack = true;
+  } else S.mustStack = false;
+
+  if (pi === 0){
+    S.playing = false;
+    render();
+  } else {
+    S.playing = true;
+    render();
+    setTimeout(()=>{ if (!S.over && S.turn === pi) aiTurn(pi); }, 260 + Math.random()*180);
+  }
+}
+
+function acceptPenalty(pi){
+  if (S.over || S.pending.count === 0 || S.turn !== pi) return;
+  const n = S.pending.count;
+  S.pending = {count:0, type:null, min:0};
+  S.mustStack = false;
+  drawCards(pi, n);
+  toast((pi === 0 ? '你' : NAMES[pi]) + ' 罚摸 ' + n + ' 张');
+  if (S.mode === 'mercy' && S.hands[pi].length >= 25){ eliminate(pi); return; }
+  const next = step(pi, 1);
+  S.turn = next;
+  S.playing = false;
+  render();
+  enterTurn(next);
+}
+
+/* ================= AI ================= */
+function aiPickColor(pi){
+  const cnt = {};
+  const cols = S.side === 'dark' ? DCOLORS : COLORS;
+  cols.forEach(c=>cnt[c]=0);
+  S.hands[pi].forEach(c=>{
+    const f = faceOf(c);
+    if (f.c !== 'wild' && cnt[f.c] !== undefined) cnt[f.c]++;
+  });
+  return cols.reduce((a,b)=> cnt[a] >= cnt[b] ? a : b);
+}
+
+function aiTurn(pi){
+  if (S.over || S.turn !== pi || !S.alive[pi]) return;
+  const hand = S.hands[pi];
+
+  if (S.mustStack){
+    const opts = hand.map((c,i)=>({c:c,i:i})).filter(o=>canStackCard(o.c, pi));
+    if (!opts.length || Math.random() < 0.1){ acceptPenalty(pi); return; }
+    opts.sort((a,b)=> DRAWVAL[faceOf(a.c).v] - DRAWVAL[faceOf(b.c).v]);
+    const pick = opts[0];
+    const f = faceOf(pick.c);
+    const color = f.c === 'wild' ? aiPickColor(pi) : null;
+    doPlay(pi, pick.i, color);
+    return;
+  }
+
+  const opts = hand.map((c,i)=>({c:c,i:i})).filter(o=>canPlay(o.c, pi));
+
+  if (opts.length){
+    const pick = aiChoose(pi, opts);
+    const f = faceOf(pick.c);
+    const color = f.c === 'wild' ? aiPickColor(pi) : null;
+    let swapTarget = null;
+    if (S.mode === 'mercy' && f.v === '7') swapTarget = pickSwapTargetAI(pi);
+    doPlay(pi, pick.i, color, swapTarget);
+    return;
+  }
+
+  if (S.mode === 'mercy'){
+    let card = null, got = 0, guard = 0;
+    while (guard++ < 200){
+      const c = drawOne();
+      if (!c) break;
+      hand.push(c); got++;
+      if (canPlay(c, pi)){ card = c; break; }
+      if (hand.length >= 25) break;
+    }
+    render();
+    if (hand.length >= 25){ eliminate(pi); return; }
+    if (!card){ toast(NAMES[pi] + ' 抽了 ' + got + ' 张，跳过'); finishTurnPlain(pi); return; }
+    setTimeout(()=>{
+      if (S.over || S.turn !== pi) return;
+      const f = faceOf(card);
+      const color = f.c === 'wild' ? aiPickColor(pi) : null;
+      let swapTarget = null;
+      if (f.v === '7') swapTarget = pickSwapTargetAI(pi);
+      doPlay(pi, hand.indexOf(card), color, swapTarget);
+    }, 380);
+    return;
+  }
+
+  const c = drawOne();
+  if (!c){ toast(NAMES[pi] + ' 无牌可抽，跳过'); finishTurnPlain(pi); return; }
+  hand.push(c);
+  render();
+  setTimeout(()=>{
+    if (S.over || S.turn !== pi) return;
+    if (canPlay(c, pi)){
+      const f = faceOf(c);
+      const color = f.c === 'wild' ? aiPickColor(pi) : null;
+      doPlay(pi, hand.indexOf(c), color);
+    } else {
+      finishTurnPlain(pi);
+    }
+  }, 360);
+}
+
+function aiChoose(pi, opts){
+  const others = [];
+  for (let i=0;i<4;i++) if (i !== pi && S.alive[i]) others.push(S.hands[i].length);
+  const minOther = others.length ? Math.min.apply(null, others) : 99;
+
+  const base = {draw2:94, draw4:90, draw5:92, draw1:74, skip:80, skipall:76,
+                reverse:68, wild6:88, wild10:86, wildrev4:84, roulette:70,
+                wildcolor:66, wild2:78, wild4:22, wild:36};
+
+  let best = null, bestScore = -1e9;
+  for (const o of opts){
+    const f = faceOf(o.c);
+    let sc = base[f.v] !== undefined ? base[f.v] : 50;
+    if (minOther <= 2 && DRAWVAL[f.v]) sc += 45;
+    if (/^\d$/.test(f.v)) sc += Math.random()*12;
+    else sc += Math.random()*8;
+    if (S.mode === 'mercy' && f.v === '7' && minOther >= 6) sc += 20;
+    if (sc > bestScore){ bestScore = sc; best = o; }
+  }
+  return best;
+}
+
+/* ================= 渲染 ================= */
+function fsFor(t){
+  const len = t.replace(/[^0-9+⊘⇄⟲◎◐W]/g,'').length || t.length;
+  if (t.length <= 1) return '.42';
+  if (t.length === 2) return '.27';
+  if (t.length === 3) return '.22';
+  return '.17';
+}
+function cardHTML(card, extraClass){
+  const dark = S && S.side === 'dark';
+  const f = dark ? card.d : card.l;
+  const cls = ['card', dark ? 'dark' : 'light', f.c, extraClass || ''].join(' ').trim();
+  const t = ICON[f.v] || f.v;
+  const fs = fsFor(t);
+  const numStyle = 'font-size:calc(var(--ch)*' + fs + ')';
+  return '<div class="' + cls + '"><div class="body">'
+    + '<div class="oval"></div>'
+    + '<span class="num" style="' + numStyle + '">' + t + '</span>'
+    + '<span class="cor tl">' + t + '</span>'
+    + '<span class="cor br">' + t + '</span>'
+    + '</div></div>';
+}
+
+function render(force){
+  if (!S) return;
+
+  $('game').classList.toggle('flip-dark', S.mode === 'flip' && S.side === 'dark');
+
+  $('opps').innerHTML = [1,2,3].map(i=>{
+    const active = (S.turn === i && !S.over && S.alive[i]);
+    const dead = !S.alive[i];
+    const cnt = S.hands[i].length;
+    const mini = '<i></i>'.repeat(Math.max(1, Math.min(cnt, 4)));
+    return '<div class="opp ' + (active?'active':'') + ' ' + (dead?'dead':'') + '">'
+      + (dead ? '<span class="dead-tag">出局</span>' : '')
+      + '<div class="stack">' + mini + '</div>'
+      + '<div class="cnt">' + cnt + '<small>张</small></div>'
+      + '<span class="nm">' + NAMES[i] + '</span>'
+      + '</div>';
+  }).join('');
+
+  const oldB = document.querySelector('.bubble');
+  if (oldB) oldB.remove();
+  if (S.unoBubble > 0){
+    const el = $('opps').children[S.unoBubble - 1];
+    if (el){
+      const b = document.createElement('div');
+      b.className = 'bubble';
+      b.textContent = 'UNO!';
+      b.style.left = (el.offsetLeft + el.offsetWidth/2) + 'px';
+      b.style.top = (el.offsetTop - 2) + 'px';
+      $('opps').appendChild(b);
+    }
+  }
+
+  const top = topCard();
+  const fresh = (Date.now() - S.lastPlayedAt < 420) ? 'pop' : '';
+  $('discPile').innerHTML = top ? cardHTML(top, fresh) : '';
+  $('deckCount').textContent = S.deck.length;
+  $('sideLabel').textContent = (S.mode === 'flip') ? (S.side === 'dark' ? '弃牌堆 · 暗面' : '弃牌堆 · 亮面') : '弃牌堆';
+
+  $('curDot').style.background = CHEX[S.currentColor] || '#fff';
+  $('curDot').style.color = CHEX[S.currentColor] || '#fff';
+
+  let st = '';
+  if (S.over) st = '本局结束';
+  else if (!S.alive[0]) st = '你已出局，观战中…';
+  else if (S.turn === 0){
+    if (S.mustStack) st = '被罚 +' + S.pending.count + '：用更大的罚牌顶回去';
+    else if (S.awaitingPass) st = '出刚抽的牌，或点"过牌"';
+    else st = S.hands[0].some(c=>canPlay(c,0)) ? '轮到你出牌' : '没有可出的牌，抽牌';
+  } else {
+    st = NAMES[S.turn] + (S.mustStack ? ' 被罚中…' : ' 出牌中…');
+  }
+  $('statusText').textContent = st;
+
+  const handEl = $('hand');
+  const sc = handEl.scrollLeft;
+  $('handInner').innerHTML = S.hands[0].map((c, idx)=>{
+    if (!S.alive[0]) return cardHTML(c, 'dim');
+    let cls = '';
+    const can = canPlay(c, 0) && (!S.mustStack || canStackCard(c, 0))
+      && (!S.awaitingPass || idx === S.pendingIdx)
+      && !S.awaitSwap;
+    if (S.turn === 0 && !S.playing && !S.over) cls = can ? 'playable' : 'dim';
+    return cardHTML(c, cls);
+  }).join('');
+  Array.from($('handInner').children).forEach((el, idx)=>{
+    el.addEventListener('click', ()=> humanPlay(idx));
+  });
+  handEl.scrollLeft = force ? 0 : sc;
+
+  const showPass = !S.over && S.alive[0] && S.turn === 0 && !S.playing && (S.awaitingPass || S.mustStack);
+  $('passBtn').classList.toggle('show', !!showPass);
+  $('passBtn').textContent = (S.mustStack && !S.awaitingPass) ? ('摸 ' + S.pending.count + ' 张') : '过牌';
+}
+
+/* ================= 提示 ================= */
+function cardLabel(card){
+  const f = faceOf(card);
+  if (f.c === 'wild') return VNAME[f.v] || '万能牌';
+  return CNAME[f.c] + (VNAME[f.v] || f.v);
+}
+function toast(msg){
+  const el = $('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=> el.classList.remove('show'), 1800);
+}
+
+/* ================= 事件绑定 ================= */
+document.querySelectorAll('.mode').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    totalScore = [0,0,0,0];
+    startGame(btn.dataset.mode);
+  });
+});
+
+$('deckPile').addEventListener('click', humanDraw);
+$('passBtn').addEventListener('click', ()=>{
+  if (!S || S.turn !== 0 || S.over) return;
+  if (S.mustStack){ acceptPenalty(0); return; }
+  if (S.awaitingPass) finishTurnPlain(0);
+});
+$('restartBtn').addEventListener('click', ()=>{ if (S){ const m = S.mode; $('over').classList.remove('show'); startGame(m); } });
+$('againBtn').addEventListener('click', ()=>{ if (S){ const m = S.mode; $('over').classList.remove('show'); startGame(m); } });
+$('homeBtn').addEventListener('click', ()=>{
+  $('over').classList.remove('show');
+  if (S) S.over = true;
+  showScreen('home');
+});
+$('backBtn').addEventListener('click', ()=>{
+  if (S) S.over = true;
+  showScreen('home');
+});
+</script>
+<a href="../games.html" style="position:fixed;left:14px;top:14px;z-index:99999;font:500 13px/1 &quot;Noto Sans SC&quot;,system-ui,sans-serif;color:#3b2160;background:rgba(255,255,255,.94);border:1px solid #e0d5ef;border-radius:999px;padding:9px 14px;text-decoration:none;box-shadow:0 6px 18px rgba(59,33,96,.16)">← 游戏柜</a>
+</body>
+</html>
