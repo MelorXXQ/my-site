@@ -1486,7 +1486,6 @@ footer { border-top: 1px solid rgba(255, 255, 255, 0.08); }
   background: rgba(8, 4, 14, 0.72);
   backdrop-filter: blur(10px) saturate(130%);
   -webkit-backdrop-filter: blur(10px) saturate(130%);
-  animation: trapFade 0.28s ease both;
 }
 
 .trap-modal[hidden] { display: none; }
@@ -1575,14 +1574,13 @@ footer { border-top: 1px solid rgba(255, 255, 255, 0.08); }
   cursor: default;
 }
 
-@keyframes trapFade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes trapPop {
-  from { opacity: 0; transform: translateY(14px) scale(0.94); }
-  to { opacity: 1; transform: none; }
+  from { transform: translateY(14px) scale(0.94); }
+  to { transform: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .trap-modal, .trap-card { animation: none; }
+  .trap-card { animation: none; }
 }
 
 @media (max-width: 720px) {
