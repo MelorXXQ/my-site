@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>作品 · XXQ</title>
+<meta name="description" content="XXQ 的作品与侧项目：前端页面、Python 脚本、效率工具和折腾记录。">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="mark">X</span><span>XXQ</span></a>
+    <nav class="menu" aria-label="主导航">
+      <a href="index.html">首页</a>
+      <a href="works.html" class="active" aria-current="page">作品</a>
+      <a href="about.html">关于</a>
+      <a href="contact.html">联系</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="section" style="border-top:none; padding-top:64px">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <span class="eyebrow">Archive</span>
+          <h2>作品与侧项目</h2>
+        </div>
+        <p class="sub">都是自己从头做完的，从需求、界面到上线，坑也一并记在卡片里。</p>
+      </div>
+
+      <div class="filters reveal" role="group" aria-label="按类别筛选">
+        <button type="button" data-filter="all" class="on" aria-pressed="true">全部</button>
+        <button type="button" data-filter="web" aria-pressed="false">前端</button>
+        <button type="button" data-filter="py" aria-pressed="false">Python</button>
+        <button type="button" data-filter="tool" aria-pressed="false">工具</button>
+        <button type="button" data-filter="lab" aria-pressed="false">实验</button>
+      </div>
+
+      <div class="grid g3">
+
+        <!-- 01 -->
+        <article class="card reveal" data-cat="web">
+          <div class="thumb t1"><span class="float">前端</span><span class="num">01</span></div>
+          <div class="card-body">
+            <h3>训练日志面板</h3>
+            <p>录入 100m / 200m 分段成绩，自动算配速、月度训练量与进步曲线。</p>
+            <details class="more">
+              <summary>项目细节</summary>
+              <ul>
+                <li>纯原生 JS，无框架，数据存 LocalStorage</li>
+                <li>用 canvas 画了简易折线图，没引图表库</li>
+                <li>做了键盘快捷录入，训练完 30 秒填完</li>
+              </ul>
+            </details>
+            <div class="card-meta">
+              <span class="chip accent">Vanilla JS</span>
+              <span class="chip">Canvas</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 02 -->
+        <article class="card reveal" data-cat="py tool">
+          <div class="thumb t2"><span class="float">Python</span><span class="num">02</span></div>
+          <div class="card-body">
+            <h3>下载目录整理器</h3>
+            <p>按扩展名与修改日期把文件分箱归档，先跑 --dry-run 预览再动手。</p>
+            <details class="more">
+              <summary>项目细节</summary>
+              <ul>
+                <li>argparse 提供预览 / 执行两种模式</li>
+                <li>重名文件自动加序号，不覆盖任何东西</li>
+                <li>日志写到 JSON，方便反查搬了哪些文件</li>
+              </ul>
+            </details>
+            <div class="card-meta">
+              <span class="chip accent">Python 3</span>
+              <span class="chip">CLI</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 03 -->
+        <article class="card reveal" data-cat="tool lab">
+          <div class="thumb t3"><span class="float">笔记</span><span class="num">03</span></div>
+          <div class="card-body">
+            <h3>本地模型部署手册</h3>
+            <p>量化模型在消费级显卡上的完整部署流程，附显存估算和报错对照表。</p>
+            <details class="more">
+              <summary>项目细节</summary>
+              <ul>
+                <li>区分 CPU / GPU 两条路径，标注各步骤耗时</li>
+                <li>整理 20 多条实际踩过的报错与解法</li>
+                <li>环境用 conda 锁定版本，换机也能复现</li>
+              </ul>
+            </details>
+            <div class="card-meta">
+              <span class="chip accent">Linux</span>
+              <span class="chip">文档</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 04 -->
+        <article class="card reveal" data-cat="web">
+          <div class="thumb t4"><span class="float">前端</span><span class="num">04</span></div>
+          <div class="card-body">
+            <h3>校园计时台</h3>
+            <p>给班级运动会做的大屏计时与名次汇总，断网也能用。</p>
+            <details class="more">
+              <summary>项目细节</summary>
+              <ul>
+                <li>单文件 HTML，拷到任意电脑双击就能开</li>
+                <li>大字号适配投影，三米外看得清</li>
+                <li>结果导出 CSV，方便交成绩单</li>
+              </ul>
+            </details>
+            <div class="card-meta">
+              <span class="chip accent">HTML</span>
+              <span class="chip">离线可用</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 05 -->
+        <article class="card reveal" data-cat="tool">
+          <div class="thumb t5"><span class="float">工具</span><span class="num">05</span></div>
+          <div class="card-body">
+            <h3>保养记录表</h3>
+            <p>摩托车里程、保养项、耗材更换周期的记录表，到期自动提醒。</p>
+            <details class="more">
+              <summary>项目细节</summary>
+              <ul>
+                <li>表格 + 条件格式，颜色本身就是提醒</li>
+                <li>按里程算下次更换，不用记日子</li>
+                <li>导出分享给修车师傅看历史记录</li>
+              </ul>
+            </details>
+            <div class="card-meta">
+              <span class="chip accent">表格</span>
+              <span class="chip">模板</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 06 -->
+        <article class="card reveal" data-cat="lab py">
+          <div class="thumb t6"><span class="float">实验</span><span class="num">06</span></div>
+          <div class="card-body">
+            <h3>数据小实验合集</h3>
+            <p>一堆短脚本：抓公开数据、清洗、出图，主要用来练手和验证想法。</p>
+            <details class="more">
+              <summary>项目细节</summary>
+              <ul>
+                <li>请求带重试与限速，避免把人家站点打挂</li>
+                <li>pandas 清洗后用 matplotlib 出图</li>
+                <li>每个脚本一个 README，写清依赖与运行方式</li>
+              </ul>
+            </details>
+            <div class="card-meta">
+              <span class="chip accent">Python</span>
+              <span class="chip">pandas</span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="wrap">
+      <div class="cta-inner reveal">
+        <div>
+          <h2>想看某个项目的源码或过程？</h2>
+          <p>发我邮件，我把仓库或详细笔记发给你。</p>
+        </div>
+        <a class="btn btn-light" href="contact.html">联系我</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <p>© <span id="year">2026</span> XXQ · 本站为静态模板，文案与项目可自行替换</p>
+    <p><a href="index.html">首页</a> · <a href="about.html">关于</a> · <a href="contact.html">联系</a></p>
+  </div>
+</footer>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>
