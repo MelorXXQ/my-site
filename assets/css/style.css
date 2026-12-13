@@ -1139,7 +1139,7 @@ body::before {
   content: "";
   position: fixed;
   inset: -12%;
-  z-index: -1;
+  z-index: -2;
   pointer-events: none;
   background:
     radial-gradient(36% 32% at 80% 2%, rgba(152, 90, 224, 0.46), transparent 66%),
@@ -1350,4 +1350,35 @@ footer { border-top: 1px solid rgba(255, 255, 255, 0.08); }
 
 @media (max-width: 720px) {
   :root { --glass-blur: blur(14px) saturate(150%); }
+}
+/* ---------- 指针柔光（跟着鼠标走的淡淡光晕） ---------- */
+.cursor-glow {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: -1;
+  width: 700px;
+  height: 700px;
+  margin: -350px 0 0 -350px;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    radial-gradient(circle at 50% 50%,
+      rgba(236, 216, 255, 0.30) 0%,
+      rgba(194, 150, 246, 0.19) 26%,
+      rgba(136, 88, 214, 0.095) 48%,
+      rgba(96, 56, 168, 0.032) 64%,
+      transparent 74%);
+  mix-blend-mode: screen;
+  transition: opacity 0.5s ease;
+  will-change: transform;
+}
+
+.cursor-glow.on { opacity: 1; }
+
+/* 指针按下时微微收束一下，像玻璃被按下 */
+.cursor-glow.press { transform-origin: center; }
+
+@media (hover: none), (pointer: coarse) {
+  .cursor-glow { display: none; }
 }
