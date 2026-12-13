@@ -239,3 +239,69 @@
     console.log("%c彩蛋：试试 ↑↑↓↓←→←→BA", "color:#a674cf;font-size:13px");
   }
 })();
+/* ---------- 6. 指针柔光 ---------- */
+(function () {
+  "use strict";
+
+  var fine = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  if (!fine) return;
+
+  var el = document.createElement("div");
+  el.className = "cursor-glow";
+  el.setAttribute("aria-hidden", "true");
+  document.body.appendChild(el);
+
+  var slow = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var EASE = slow ? 1 : 0.14;      // 系统要求减少动效时直接跟手，不做拖尾
+
+  var x = 0, y = 0;          // 当前光晕位置
+  var tx = 0, ty = 0;        // 目标位置
+  var scale = 1, tScale = 1;
+  var raf = 0;
+  var visible = false;
+
+  function frame() {
+    x += (tx - x) * EASE;
+    y += (ty - y) * EASE;
+    scale += (tScale - scale) * 0.18;
+    el.style.transform = "translate3d(" + x.toFixed(2) + "px," + y.toFixed(2) + "px,0) scale(" + scale.toFixed(3) + ")";
+
+    if (Math.abs(tx - x) > 0.4 || Math.abs(ty - y) > 0.4 || Math.abs(tScale - scale) > 0.002) {
+      raf = window.requestAnimationFrame(frame);
+    } else {
+      raf = 0;
+    }
+  }
+
+  function kick() { if (!raf) raf = window.requestAnimationFrame(frame); }
+
+  function onMove(e) {
+    if (e.pointerType && e.pointerType !== "mouse" && e.pointerType !== "pen") return;
+    tx = e.clientX;
+    ty = e.clientY;
+    if (!visible) {
+      // 第一次出现时直接落位，避免光晕从角落飞过来
+      x = tx; y = ty; visible = true;
+      el.style.transform = "translate3d(" + x.toFixed(2) + "px," + y.toFixed(2) + "px,0) scale(1)";
+      el.classList.add("on");
+    }
+    kick();
+  }
+
+  window.addEventListener("pointermove", onMove, { passive: true });
+
+  window.addEventListener("pointerdown", function () {
+    tScale = 0.94;
+    kick();
+  }, { passive: true });
+
+  window.addEventListener("pointerup", function () {
+    tScale = 1;
+    kick();
+  }, { passive: true });
+
+  document.addEventListener("mouseleave", function () {
+    visible = false;
+    el.classList.remove("on");
+  });
+})();
