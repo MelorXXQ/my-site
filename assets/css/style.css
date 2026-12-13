@@ -1,19 +1,21 @@
 /* =========================================================
    my-site · 全站样式
-   米白纸感 + 墨绿主色，衬线标题 / 无衬线正文
+   淡紫纸感 + 紫罗兰主色 / 金色点缀（小鸟游六花配色）
+   衬线标题 / 无衬线正文
    ========================================================= */
 
 :root {
-  --bg: #f7f5f1;
+  --bg: #f8f4fb;
   --surface: #ffffff;
-  --ink: #141310;
-  --ink2: #3d3b35;
-  --muted: #75726a;
-  --line: rgba(20, 19, 16, 0.10);
-  --accent: #1f5c4d;
-  --accent-2: #2f8a70;
-  --soft: #e8efe9;
-  --warm: #c1703d;
+  --ink: #1b1330;
+  --ink2: #3f3556;
+  --muted: #77708c;
+  --line: rgba(27, 19, 48, 0.10);
+  --accent: #6d3fa2;
+  --accent-2: #a674cf;
+  --soft: #efe3f9;
+  --warm: #c8394a;
+  --gold: #e7b53f;
   --radius: 20px;
   --maxw: 1120px;
 }
@@ -51,7 +53,7 @@ h1, h2, h3, h4 {
   letter-spacing: 0.01em;
 }
 
-::selection { background: #cfe3d8; color: #10372d; }
+::selection { background: #e6d3f7; color: #2b1846; }
 
 :focus-visible {
   outline: 2px solid var(--accent);
@@ -98,8 +100,8 @@ h1, h2, h3, h4 {
   width: 28px;
   height: 28px;
   border-radius: 9px;
-  background: var(--ink);
-  color: #f7f5f1;
+  background: linear-gradient(135deg, #3b2160, #7c4bb0);
+  color: #fbf7ff;
   display: grid;
   place-items: center;
   font-family: "Noto Sans SC", sans-serif;
@@ -157,7 +159,7 @@ h1, h2, h3, h4 {
   box-shadow: 0 8px 22px rgba(20, 19, 16, 0.07);
 }
 
-.btn-light { background: #f4f9f6; color: #123c33; }
+.btn-light { background: #f6f0ff; color: #34194f; }
 .btn-light:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18); }
 
 /* ---------- 首屏 ---------- */
@@ -174,8 +176,8 @@ h1, h2, h3, h4 {
   height: 140%;
   pointer-events: none;
   background:
-    radial-gradient(58% 58% at 80% 16%, rgba(47, 138, 112, 0.16), transparent 64%),
-    radial-gradient(48% 48% at 8% 6%, rgba(193, 112, 61, 0.12), transparent 62%);
+    radial-gradient(58% 58% at 80% 16%, rgba(166, 116, 207, 0.20), transparent 64%),
+    radial-gradient(48% 48% at 8% 6%, rgba(231, 181, 63, 0.16), transparent 62%);
 }
 
 .hero .wrap {
@@ -246,60 +248,59 @@ h1, h2, h3, h4 {
   color: var(--muted);
 }
 
-/* 首屏装饰卡 */
+/* 首屏人物卡（小鸟游六花插画） */
 .hero-art {
   position: relative;
-  aspect-ratio: 1 / 1.04;
-  display: grid;
-  place-items: center;
+  margin: 0;
+  aspect-ratio: 5 / 6;
   overflow: hidden;
-  border: 1px solid var(--line);
+  border: 1px solid rgba(27, 19, 48, 0.14);
   border-radius: 26px;
-  background: linear-gradient(160deg, #ffffff, #efebe4);
-  box-shadow: 0 34px 70px -42px rgba(20, 19, 16, 0.55);
+  background: #2a1b3d;
+  box-shadow: 0 34px 70px -40px rgba(43, 24, 70, 0.55);
 }
 
-.hero-art::before {
+.hero-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 16%;
+  transition: transform 0.7s ease;
+}
+
+.hero-art:hover img { transform: scale(1.04); }
+
+.hero-art::after {
   content: "";
   position: absolute;
   inset: 0;
-  background-image:
-    linear-gradient(rgba(20, 19, 16, 0.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(20, 19, 16, 0.045) 1px, transparent 1px);
-  background-size: 38px 38px;
-  -webkit-mask-image: radial-gradient(circle at 50% 42%, #000, transparent 78%);
-  mask-image: radial-gradient(circle at 50% 42%, #000, transparent 78%);
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(27, 19, 48, 0) 42%, rgba(27, 19, 48, 0.70) 100%);
 }
 
-.hero-art .ring {
+.hero-badge {
   position: absolute;
-  width: 76%;
-  aspect-ratio: 1;
-  border: 1px dashed rgba(31, 92, 77, 0.38);
-  border-radius: 50%;
-  animation: spin 30s linear infinite;
+  top: 14px;
+  left: 14px;
+  z-index: 2;
+  padding: 5px 12px;
+  font-size: 11.5px;
+  letter-spacing: 0.14em;
+  color: #2c1846;
+  background: var(--gold);
+  border-radius: 999px;
+  box-shadow: 0 6px 16px rgba(27, 19, 48, 0.25);
 }
 
-.hero-art .ring::after {
-  content: "";
+.hero-credit {
   position: absolute;
-  top: -5px;
-  left: 50%;
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--accent);
+  left: 18px;
+  bottom: 15px;
+  z-index: 2;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: rgba(250, 246, 255, 0.86);
 }
-
-.hero-art .glyph {
-  position: relative;
-  font-family: "Noto Serif SC", Georgia, serif;
-  font-size: clamp(88px, 10vw, 136px);
-  letter-spacing: -0.05em;
-  color: var(--ink);
-}
-
-@keyframes spin { to { transform: rotate(360deg); } }
 
 /* ---------- 区块 ---------- */
 .section {
@@ -382,12 +383,12 @@ h1, h2, h3, h4 {
   -webkit-backdrop-filter: blur(6px);
 }
 
-.t1 { background: linear-gradient(135deg, #1f5c4d, #46a184); }
-.t2 { background: linear-gradient(135deg, #2b3a55, #64809f); }
-.t3 { background: linear-gradient(135deg, #7a3f2a, #c1703d); }
-.t4 { background: linear-gradient(135deg, #3f3a5c, #8375ae); }
-.t5 { background: linear-gradient(135deg, #33403a, #85a08f); }
-.t6 { background: linear-gradient(135deg, #5c2f3f, #ac6380); }
+.t1 { background: linear-gradient(135deg, #4a2a72, #8b5cbf); }
+.t2 { background: linear-gradient(135deg, #2b2440, #62507f); }
+.t3 { background: linear-gradient(135deg, #8f2f45, #c8556b); }
+.t4 { background: linear-gradient(135deg, #3a2f5e, #8375ae); }
+.t5 { background: linear-gradient(135deg, #6b4a1d, #d3a24a); }
+.t6 { background: linear-gradient(135deg, #5b2b5c, #ab5f9f); }
 
 .card-body {
   display: flex;
@@ -583,6 +584,43 @@ details.more li::before {
 
 .tags .chip { padding: 6px 12px; font-size: 13px; }
 
+/* ---------- 关于页人物卡 ---------- */
+.portrait {
+  display: grid;
+  grid-template-columns: 128px minmax(0, 1fr);
+  gap: 18px;
+  align-items: center;
+  margin: 28px 0 0;
+  padding: 14px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+
+.portrait img {
+  width: 128px;
+  height: 156px;
+  object-fit: cover;
+  object-position: 50% 12%;
+  border-radius: 12px;
+  background: #f3ecfa;
+}
+
+.portrait figcaption {
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.portrait figcaption b {
+  display: block;
+  margin-bottom: 4px;
+  font-family: "Noto Serif SC", Georgia, serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
 /* ---------- 作品筛选 ---------- */
 .filters {
   display: flex;
@@ -648,7 +686,7 @@ details.more li::before {
 .field input:focus,
 .field textarea:focus {
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(31, 92, 77, 0.12);
+  box-shadow: 0 0 0 3px rgba(109, 63, 162, 0.14);
 }
 
 .field .err {
@@ -772,8 +810,8 @@ details.more li::before {
   justify-content: space-between;
   gap: 24px;
   padding: 38px 40px;
-  color: #f4f9f6;
-  background: linear-gradient(135deg, #16453a, #2f8a70);
+  color: #f6f0ff;
+  background: linear-gradient(135deg, #3b2160, #7c4bb0);
   border-radius: 24px;
 }
 
@@ -855,11 +893,13 @@ footer {
   .cta { padding-bottom: 56px; }
   .btn { width: 100%; justify-content: center; }
   .card-meta .chip { font-size: 11px; }
+  .portrait { grid-template-columns: 96px minmax(0, 1fr); gap: 14px; padding: 12px; }
+  .portrait img { width: 96px; height: 118px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }
-  .hero-art .ring { animation: none; }
+  .hero-art img { transition: none; }
   * { transition-duration: 0.01ms !important; }
 }
