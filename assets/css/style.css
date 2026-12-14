@@ -1997,7 +1997,6 @@ body :not(code):not(pre):not(kbd):not(samp):not(textarea) {
     width 0.5s cubic-bezier(0.22, 1, 0.28, 1),
     height 0.5s cubic-bezier(0.22, 1, 0.28, 1),
     opacity 0.25s ease;
-  will-change: transform, width, height;
 }
 
 /* 真正的那滴玻璃：单独一层，好让它被拉长压扁而不影响滑动 */
@@ -2014,7 +2013,6 @@ body :not(code):not(pre):not(kbd):not(samp):not(textarea) {
   -webkit-backdrop-filter: blur(9px) saturate(190%) brightness(1.15);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.55),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.20),
     inset 0 -6px 10px -8px rgba(255, 255, 255, 0.22),
     0 5px 14px -10px rgba(0, 0, 0, 0.8);
   transition: transform 0.24s cubic-bezier(0.3, 0.8, 0.3, 1);
