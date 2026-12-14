@@ -367,7 +367,7 @@
 
   function sizes() {
     var narrow = window.innerWidth <= 720;
-    return { x: narrow ? 14 : 26, y: narrow ? -4 : -6 };
+    return { x: narrow ? 16 : 28, y: narrow ? -6 : -5 };
   }
 
   function setSize(el) {
@@ -382,7 +382,7 @@
     var innerW = m.width - bl - (parseFloat(cs.borderRightWidth) || 0);
     var x = r.left - m.left - bl - g.x / 2;
     /* 贴住胶囊内侧，别溢出圆角 */
-    x = Math.max(4, Math.min(x, innerW - w - 4));
+    x = Math.max(6, Math.min(x, innerW - w - 6));
     lens.style.width = w + "px";
     lens.style.height = h + "px";
     lens.style.setProperty("--x", x + "px");
