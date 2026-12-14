@@ -355,64 +355,76 @@
   var lens = document.createElement("span");
   lens.className = "lens";
   lens.setAttribute("aria-hidden", "true");
-  var orb = document.createElement("span");
-  orb.className = "lens-orb";
-  lens.appendChild(orb);
   menu.insertBefore(lens, menu.firstChild);
 
   var links = Array.prototype.slice.call(menu.querySelectorAll("a"));
+  if (!links.length) return;
   var active = menu.querySelector("a.active") || links[0];
 
   var stretchTimer = null;
 
   function sizes() {
     var narrow = window.innerWidth <= 720;
-    return { x: narrow ? 16 : 28, y: narrow ? -6 : -5 };
+    return { x: narrow ? 14 : 26, y: narrow ? -4 : -6 };
   }
 
-  function setSize(el) {
+  /* 镜片尺寸固定成“最宽的那一项 + 一点余量”，之后只滑动不缩放尺寸，
+     这样浏览器只会合成一层，不会留残影 */
+  function measure() {
     var g = sizes();
-    var m = menu.getBoundingClientRect();
-    var cs = getComputedStyle(menu);
-    var bt = parseFloat(cs.borderTopWidth) || 0;
-    var bl = parseFloat(cs.borderLeftWidth) || 0;
-    var r = el.getBoundingClientRect();
-    if (!r.width) return;
-    var w = r.width + g.x, h = r.height + g.y;
-    var innerW = m.width - bl - (parseFloat(cs.borderRightWidth) || 0);
-    var x = r.left - m.left - bl - g.x / 2;
-    /* 贴住胶囊内侧，别溢出圆角 */
-    x = Math.max(6, Math.min(x, innerW - w - 6));
-    lens.style.width = w + "px";
-    lens.style.height = h + "px";
-    lens.style.setProperty("--x", x + "px");
-    lens.style.setProperty("--y", (r.top - m.top - bt - g.y / 2) + "px");
+    var maxW = 0, maxH = 0;
+    links.forEach(function (a) {
+      var r = a.getBoundingClientRect();
+      if (r.width > maxW) maxW = r.width;
+      if (r.height > maxH) maxH = r.height;
+    });
+    if (!maxW) return;
+    lens.style.width = Math.round(maxW + g.x) + "px";
+    lens.style.height = Math.round(maxH + g.y) + "px";
+    place(active, true);
   }
 
   function place(el, instant) {
     if (!el) return;
+    var m = menu.getBoundingClientRect();
+    var cs = getComputedStyle(menu);
+    var bl = parseFloat(cs.borderLeftWidth) || 0;
+    var bt = parseFloat(cs.borderTopWidth) || 0;
+    var r = el.getBoundingClientRect();
+    var lw = lens.offsetWidth, lh = lens.offsetHeight;
+    if (!lw || !r.width) return;
+    var innerW = m.width - bl - (parseFloat(cs.borderRightWidth) || 0);
+    /* 中心对齐标签中心，再收在胶囊内侧 */
+    var x = r.left - m.left - bl + r.width / 2 - lw / 2;
+    x = Math.max(3, Math.min(x, innerW - lw - 3));
+    var y = r.top - m.top - bt + r.height / 2 - lh / 2;
+
     if (instant) {
       lens.style.transition = "none";
-      setSize(el);
-      orb.style.setProperty("--sx", "1");
-      orb.style.setProperty("--sy", "1");
+      lens.style.setProperty("--x", x + "px");
+      lens.style.setProperty("--y", y + "px");
+      lens.style.setProperty("--sx", "1");
+      lens.style.setProperty("--sy", "1");
       void lens.offsetWidth;
       lens.style.transition = "";
       return;
     }
-    setSize(el);
+
+    lens.style.setProperty("--x", x + "px");
+    lens.style.setProperty("--y", y + "px");
     /* 出发时拉长一点、压扁一点，到位再弹回，做出液态拖尾 */
-    orb.style.setProperty("--sx", "1.18");
-    orb.style.setProperty("--sy", "0.84");
+    lens.style.setProperty("--sx", "1.16");
+    lens.style.setProperty("--sy", "0.86");
     clearTimeout(stretchTimer);
     stretchTimer = setTimeout(function () {
-      orb.style.setProperty("--sx", "1");
-      orb.style.setProperty("--sy", "1");
+      lens.style.setProperty("--sx", "1");
+      lens.style.setProperty("--sy", "1");
     }, 70);
   }
-  place(active, true);
-  window.addEventListener("load", function () { place(active, true); });
-  window.addEventListener("resize", function () { place(active, true); });
+
+  measure();
+  window.addEventListener("load", measure);
+  window.addEventListener("resize", measure);
 
   links.forEach(function (a) {
     a.addEventListener("mouseenter", function () { place(a); });
