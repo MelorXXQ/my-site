@@ -355,23 +355,61 @@
   var lens = document.createElement("span");
   lens.className = "lens";
   lens.setAttribute("aria-hidden", "true");
+  var orb = document.createElement("span");
+  orb.className = "lens-orb";
+  lens.appendChild(orb);
   menu.insertBefore(lens, menu.firstChild);
 
   var links = Array.prototype.slice.call(menu.querySelectorAll("a"));
   var active = menu.querySelector("a.active") || links[0];
 
-  function place(el, instant) {
-    if (!el) return;
-    if (instant) lens.style.transition = "none";
-    lens.style.width = el.offsetWidth + "px";
-    lens.style.height = (el.offsetHeight + 5) + "px";
-    lens.style.transform = "translate(" + el.offsetLeft + "px," + (el.offsetTop - 2.5) + "px)";
-    if (instant) {
-      void lens.offsetWidth;
-      lens.style.transition = "";
-    }
+  var stretchTimer = null;
+
+  function sizes() {
+    var narrow = window.innerWidth <= 720;
+    return { x: narrow ? 14 : 26, y: narrow ? -4 : -6 };
   }
 
+  function setSize(el) {
+    var g = sizes();
+    var m = menu.getBoundingClientRect();
+    var cs = getComputedStyle(menu);
+    var bt = parseFloat(cs.borderTopWidth) || 0;
+    var bl = parseFloat(cs.borderLeftWidth) || 0;
+    var r = el.getBoundingClientRect();
+    if (!r.width) return;
+    var w = r.width + g.x, h = r.height + g.y;
+    var innerW = m.width - bl - (parseFloat(cs.borderRightWidth) || 0);
+    var x = r.left - m.left - bl - g.x / 2;
+    /* 贴住胶囊内侧，别溢出圆角 */
+    x = Math.max(4, Math.min(x, innerW - w - 4));
+    lens.style.width = w + "px";
+    lens.style.height = h + "px";
+    lens.style.setProperty("--x", x + "px");
+    lens.style.setProperty("--y", (r.top - m.top - bt - g.y / 2) + "px");
+  }
+
+  function place(el, instant) {
+    if (!el) return;
+    if (instant) {
+      lens.style.transition = "none";
+      setSize(el);
+      orb.style.setProperty("--sx", "1");
+      orb.style.setProperty("--sy", "1");
+      void lens.offsetWidth;
+      lens.style.transition = "";
+      return;
+    }
+    setSize(el);
+    /* 出发时拉长一点、压扁一点，到位再弹回，做出液态拖尾 */
+    orb.style.setProperty("--sx", "1.18");
+    orb.style.setProperty("--sy", "0.84");
+    clearTimeout(stretchTimer);
+    stretchTimer = setTimeout(function () {
+      orb.style.setProperty("--sx", "1");
+      orb.style.setProperty("--sy", "1");
+    }, 70);
+  }
   place(active, true);
   window.addEventListener("load", function () { place(active, true); });
   window.addEventListener("resize", function () { place(active, true); });
