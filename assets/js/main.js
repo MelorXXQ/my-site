@@ -347,3 +347,38 @@
     if (e.key === "Escape") e.preventDefault();
   });
 })();
+/* ---------- 右上角导航：液态玻璃镜片 ---------- */
+(function () {
+  var menu = document.querySelector(".menu");
+  if (!menu) return;
+
+  var lens = document.createElement("span");
+  lens.className = "lens";
+  lens.setAttribute("aria-hidden", "true");
+  menu.insertBefore(lens, menu.firstChild);
+
+  var links = Array.prototype.slice.call(menu.querySelectorAll("a"));
+  var active = menu.querySelector("a.active") || links[0];
+
+  function place(el, instant) {
+    if (!el) return;
+    if (instant) lens.style.transition = "none";
+    lens.style.width = el.offsetWidth + "px";
+    lens.style.height = (el.offsetHeight + 5) + "px";
+    lens.style.transform = "translate(" + el.offsetLeft + "px," + (el.offsetTop - 2.5) + "px)";
+    if (instant) {
+      void lens.offsetWidth;
+      lens.style.transition = "";
+    }
+  }
+
+  place(active, true);
+  window.addEventListener("load", function () { place(active, true); });
+  window.addEventListener("resize", function () { place(active, true); });
+
+  links.forEach(function (a) {
+    a.addEventListener("mouseenter", function () { place(a); });
+    a.addEventListener("focus", function () { place(a); });
+  });
+  menu.addEventListener("mouseleave", function () { place(active); });
+})();
