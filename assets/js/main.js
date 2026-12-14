@@ -420,3 +420,79 @@
   });
   menu.addEventListener("mouseleave", function () { place(active); });
 })();
+/* ---------- 9. 首屏六花头像：点一下说话 ---------- */
+(function () {
+  "use strict";
+
+  var art = document.getElementById("hero-art");
+  var voice = document.getElementById("rikka-voice");
+  if (!art || !voice) return;
+
+  function ripple(x, y) {
+    var dot = document.createElement("span");
+    dot.className = "hero-ripple";
+    dot.style.setProperty("--rx", x + "px");
+    dot.style.setProperty("--ry", y + "px");
+    art.appendChild(dot);
+    window.setTimeout(function () {
+      if (dot.parentNode) dot.parentNode.removeChild(dot);
+    }, 820);
+  }
+
+  function hushOthers() {
+    var all = document.getElementsByTagName("audio");
+    for (var i = 0; i < all.length; i++) {
+      if (all[i] === voice) continue;
+      if (!all[i].paused) {
+        try {
+          all[i].pause();
+          all[i].currentTime = 0;
+        } catch (e) {}
+      }
+    }
+  }
+
+  function start() {
+    hushOthers();
+    art.classList.add("is-playing");
+    try {
+      voice.currentTime = 0;
+      var p = voice.play();
+      if (p && p.catch) {
+        p.catch(function () { art.classList.remove("is-playing"); });
+      }
+    } catch (e) {
+      art.classList.remove("is-playing");
+    }
+  }
+
+  function stop() {
+    art.classList.remove("is-playing");
+    try {
+      voice.pause();
+      voice.currentTime = 0;
+    } catch (e) {}
+  }
+
+  function tap(ev) {
+    var rect = art.getBoundingClientRect();
+    var x = ev && ev.clientX ? ev.clientX - rect.left : rect.width / 2;
+    var y = ev && ev.clientY ? ev.clientY - rect.top : rect.height / 2;
+    ripple(x, y);
+    if (voice.paused) start();
+    else stop();
+  }
+
+  art.addEventListener("click", tap);
+
+  art.addEventListener("keydown", function (ev) {
+    if (ev.key === "Enter" || ev.key === " " || ev.key === "Spacebar") {
+      ev.preventDefault();
+      tap(null);
+    }
+  });
+
+  voice.addEventListener("ended", function () {
+    art.classList.remove("is-playing");
+  });
+})();
